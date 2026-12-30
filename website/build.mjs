@@ -33,7 +33,6 @@ const draw = {
   swap:'<path d="M3 8h18l-5-5M21 16H3l5 5"/>',
   enter:'<path d="M20 5v9H4m5-5-5 5 5 5"/>',
   replay:'<path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/>',
-  text:'<path d="M3 5h11M8.5 3v2m3 0C11 11 6 14 3 15m2-7q2 5 6 6m1 7 5-12 5 12m-8-4h6"/>',
   check:'<path d="m2 12 5 5L18 6m-7 9 2 2L23 7"/>',plus:'<path d="M4 12h16M12 4v16"/>',
   clip:'<path d="M20 11 11 20A5.7 5.7 0 0 1 3 12L13 2a4 4 0 0 1 6 6L9 18a2.2 2.2 0 0 1-3-3l9-9"/>',
   smile:'<circle cx="12" cy="12" r="9"/><path d="M9 10v.5m6-.5v.5M8.5 14q3.5 4 7 0"/>',
@@ -45,7 +44,7 @@ const draw = {
   chrome:'<g stroke="none"><circle fill="#fff" cx="12" cy="12" r="11.5"/><path fill="#e94335" d="M2.5 6.5a11 11 0 0 1 19 0H12a5.5 5.5 0 0 0-4.8 8.25Z"/><path fill="#34a853" d="M2.5 6.5 7.2 14.75a5.5 5.5 0 0 0 9.6 0L12 23A11 11 0 0 1 2.5 6.5"/><path fill="#fbbc04" d="M12 23l4.8-8.25A5.5 5.5 0 0 0 12 6.5h9.5A11 11 0 0 1 12 23"/><circle cx="12" cy="12" r="4.4" fill="#4285f4"/></g>'
 };
 function icon(name,size=20){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${draw[name]}</svg>`}
-const logo = '<a class="brand" href="#top"><img src="/assets/logo.png" width="37" height="37" alt="">TG Translate</a>';
+const logo = `<a class="brand" href="#top"><img src="/assets/logo.png?v=${version}" width="37" height="37" alt="">TG Translate</a>`;
 const demos = {
  ko:['한국어','내일 시간 있어요?','네, 좋아요!','그럼 3시에 카페에서 만나요!','좋아요, 거기서 봐요!'],
  ja:['日本語','明日、時間ある？','うん、いいよ！','じゃあ、3時にカフェで会おう！','いいね、またそこで！'],
@@ -91,14 +90,14 @@ ${links}
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site}/assets/social.png">
+<meta property="og:image" content="${site}/assets/social.png?v=${version}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:image:alt" content="${title}">
-<link rel="icon" type="image/png" href="/assets/logo.png">
-<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="icon" type="image/png" href="/assets/logo.png?v=${version}">
+<link rel="apple-touch-icon" href="/assets/logo.png?v=${version}">
 <link rel="preload" href="/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">${json(schema)}</script>
@@ -126,13 +125,13 @@ ${links}
 <svg class="route" aria-hidden="true" viewBox="0 0 605 235" fill="none"><path d="M8 199C-23 78 105-11 220 49S430 158 467 62C487 9 417 4 424 50C432 108 515 68 566 22" stroke="#63a6f7" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/></svg>
 <div class="chat" dir="ltr" data-examples="${html(json(demos))}">
 <div class="chatbar"><img alt="" src="/avatar.svg" width="42" height="42"><div class="name">Mina <small dir="auto">${online}</small></div>
-<label class="pair">${icon('text',18)}<span data-msg="0" lang="${code}">${source}</span>${icon('down',13)}<select aria-label="${language}" id="source">${options.map(([k,v])=>`<option lang="${k}" value="${k}">${v[0]}</option>`).join('')}</select></label></div>
+<label class="pair">${icon('swap',18)}<span data-msg="0" lang="${code}">${source}</span>${icon('down',13)}<select aria-label="${language}" id="source">${options.map(([k,v])=>`<option lang="${k}" value="${k}">${v[0]}</option>`).join('')}</select></label></div>
 <div class="thread">
 ${bubble(1,line1,'10:24')}
 <div class="bubble mine"><span data-msg="2" lang="${code}">${yes}</span> 😊 <time>10:24 ${icon('check',15)}</time></div>
 ${bubble(3,line2,'10:25')}
 <div class="composer">
-<button class="reply" id="play" aria-label="${tryIt}" title="${tryIt}">${icon('text',20)}<span dir="auto">${answer}</span><b>${translate} ${icon('enter',15)}</b></button>
+<button class="reply" id="play" aria-label="${tryIt}" title="${tryIt}">${icon('swap',20)}<span dir="auto">${answer}</span><b>${translate} ${icon('enter',15)}</b></button>
 <div class="draft" aria-label="${draft}" role="group">${icon('clip',19)}<span aria-live="polite" data-placeholder="${placeholder}" dir="auto">${placeholder}</span>${icon('smile',20)}
 <button id="reset" aria-label="${reset}" title="${reset}" hidden>${icon('replay',19)}</button><i>${icon('send',18)}</i></div>
 </div></div></div>
@@ -143,8 +142,8 @@ ${bubble(3,line2,'10:25')}
 <div class="partners"><div class="wrap vendors"><span>${works}</span><div dir="ltr"><strong>Anthropic</strong><b>DeepSeek</b><strong>OpenRouter</strong><b>Ollama</b><strong>LM Studio</strong></div></div></div>
 <section class="wrap section" id="features">
 <h2>${how}</h2><div class="feature-grid"><div class="options">
-${shots.map((file,i)=>`<article><h3><button type="button" data-slide="${file}" aria-pressed="${!i}">${icon(['chat','swap','tune'][i],22)}${items[2*i]}</button></h3><p>${items[2*i+1]}</p></article>`).join('')}
-</div><button id="preview" aria-label="${zoom}"><img src="/assets/01-chat.png" width="1280" height="800" loading="lazy" alt="${items[0]}"><i>${icon('zoom')}</i></button>
+${shots.map((file,i)=>`<article><h3><button type="button" data-slide="${file}" data-image="/assets/${file}.png?v=${version}" aria-pressed="${!i}">${icon(['chat','swap','tune'][i],22)}${items[2*i]}</button></h3><p>${items[2*i+1]}</p></article>`).join('')}
+</div><button id="preview" aria-label="${zoom}"><img src="/assets/01-chat.png?v=${version}" width="1280" height="800" loading="lazy" alt="${items[0]}"><i>${icon('zoom')}</i></button>
 </div><dialog id="full"><button aria-label="${close}">×</button><img alt=""></dialog></section>
 <section class="install" id="setup"><div class="wrap section"><h2>${start}</h2>
 <ol>${[0,1,2].map(i=>`<li><h3>${setup[i*2]}</h3><p>${setup[2*i+1].replace('chrome://extensions','<code dir="ltr">chrome://extensions</code>')}</p>${i===0?cta:i===1?`<button id="copy" data-copy="${copy}" data-done="${copied}">${icon('copy',17)}<span>${copy}</span></button>`:'<a href="https://web.telegram.org/k/">Telegram Web K ↗</a> · <a href="https://web.telegram.org/a/">Web A ↗</a>'}</li>`).join('')}</ol>

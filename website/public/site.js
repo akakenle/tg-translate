@@ -36,7 +36,7 @@ for(const tab of document.querySelectorAll('[data-slide]')){
     $('.options button[aria-pressed="true"]').setAttribute('aria-pressed','false');
     tab.setAttribute('aria-pressed','true');
     const img=preview.querySelector('img');
-    img.src='/assets/'+tab.dataset.slide+'.png';
+    img.src=tab.dataset.image;
     img.alt=tab.textContent;
   };
 }

@@ -25,6 +25,7 @@ async function pack(folder, {test = false, open = false} = {}) {
   const common = {
     absWorkingDir: root,
     bundle: true,
+    loader: {'.svg': 'dataurl'},
     outdir: out,
     target: 'chrome144',
     charset: 'utf8',

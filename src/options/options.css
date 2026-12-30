@@ -1,157 +1,93 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>设置 · TG Translate</title>
-  <link rel="icon" href="icons/32.png">
-  <link rel="stylesheet" href="options.css">
-  <script type="module" src="options.js"></script>
-</head>
-<body>
-<main>
-  <header>
-    <img src="icons/48.png" alt="" width="36" height="36">
-    <h1>TG Translate 双向翻译</h1>
-    <output id="status"></output>
-  </header>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f5f7, #17191c);
+  --card: light-dark(#fff, #212429);
+  --text: light-dark(#17191c, #eceef1);
+  --sub: light-dark(#656c76, #9aa2ad);
+  --line: light-dark(#dfe2e7, #363b43);
+  --accent: light-dark(#1f7ad1, #6db3f7);
+  --on-accent: light-dark(#fff, #0d1b2a);
+  --error: light-dark(#c62f35, #ff8a8a);
+  --ok: light-dark(#1d7f4e, #6fd09c);
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* 字体要写在 body 上：Chrome 给扩展页面的 body 预设了缩小的字号 */
+body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; display: grid; gap: 16px; }
+header { display: flex; align-items: center; gap: 12px; }
+h1 { font-size: 21px; margin: 0; }
+h2 { font-size: 17px; margin: 0; }
+h3 { font-size: 15px; margin: 0; }
+#status { margin-inline-start: auto; color: var(--ok); font-size: 14px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.head, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hint, small, .optional { color: var(--sub); font-size: 13px; }
+.hint { margin: 0; }
+small { display: block; }
+.optional { font-weight: 400; }
+code { font: 12.5px ui-monospace, Menlo, Consolas, monospace; }
+.notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 16px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.notice button { flex: none; }
 
-  <p class="notice" id="stale" hidden>
-    <span>Telegram 网页是在扩展安装或更新之前打开的，刷新一次才会生效。</span>
-    <button type="button" id="reload">刷新 Telegram 页面</button>
-  </p>
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type=text], input[type=password], input[type=number], select, textarea {
+  background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; width: 100%; min-width: 0; }
+textarea { resize: vertical; display: block; }
+form label, section > label:not(.inline), details label { display: grid; gap: 5px; font-weight: 500; }
+label small, label input, label select, label textarea { font-weight: 400; }
+label.inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+label.inline select { width: 200px; }
+label.inline input[type=text] { width: 200px; }
+label.inline input[type=number] { width: 76px; }
+input[type=checkbox], input[type=radio] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); flex: none; }
+:is(input, select, textarea, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 7px; }
+legend { padding: 0; margin-bottom: 7px; font-weight: 500; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
 
-  <section aria-labelledby="t-conn">
-    <div class="head">
-      <h2 id="t-conn">接口</h2>
-      <button type="button" id="add">添加接口</button>
-    </div>
-    <p class="hint">支持 Messages 协议（<code>POST …/v1/messages</code>）的服务都可以用，模型名自己填。选中的那个用于翻译，在聊天页面的面板里也能切换。</p>
-    <ul id="connections"></ul>
+button { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 7px 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+button.link { border: 0; background: none; color: var(--accent); padding: 0; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.with-button { display: flex; gap: 8px; }
+.with-button button { flex: none; }
 
-    <form id="editor" hidden novalidate>
-      <h3 id="editor-title">添加接口</h3>
-      <label>服务
-        <select id="f-preset"></select>
-      </label>
-      <label>接口地址
-        <input id="f-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com">
-        <small id="f-url-note"></small>
-      </label>
-      <label>key
-        <input id="f-key" type="password" autocomplete="off" spellcheck="false">
-        <small id="f-key-note"></small>
-        <small>读取模型列表和测试都会将 key 发到上方接口。请只使用你信任的服务。</small>
-      </label>
-      <label>模型
-        <span class="with-button">
-          <input id="f-model" type="text" list="models" autocomplete="off" spellcheck="false" placeholder="服务商文档里的模型名">
-          <button type="button" id="f-models">读取列表</button>
-        </span>
-        <datalist id="models"></datalist>
-        <small id="f-model-note"></small>
-      </label>
-      <label><span>名称<span class="optional">（选填，默认用模型名。几家用同一个模型时写上，才分得清）</span></span>
-        <input id="f-name" type="text" autocomplete="off" maxlength="40">
-      </label>
-      <details id="f-more">
-        <summary>高级</summary>
-        <label>key 的发送方式
-          <select id="f-auth">
-            <option value="auto">自动（先试 Bearer，再试 x-api-key）</option>
-            <option value="bearer">Authorization: Bearer</option>
-            <option value="x-api-key">x-api-key</option>
-          </select>
-        </label>
-        <label>模型思考
-          <select id="f-thinking">
-            <option value="auto">尽量关掉（更快）</option>
-            <option value="default">不干预，用模型自己的默认</option>
-          </select>
-          <small>「尽量关掉」会依次尝试几种写法，接口不接受就自动退回默认。</small>
-        </label>
-        <label>附加请求体（JSON）
-          <textarea id="f-body" rows="2" spellcheck="false" placeholder='{"top_k": 40}'></textarea>
-        </label>
-        <label>附加请求头（JSON）
-          <textarea id="f-headers" rows="2" spellcheck="false" placeholder='{"X-Title": "tg"}'></textarea>
-        </label>
-      </details>
-      <div class="consent">
-        <b>聊天数据将发给所选模型服务</b>
-        <p>默认自动翻译私聊和群消息。翻译会发送待译内容、引用、上下文（含你发的消息）、背景和相关术语。你提交的回复也会发给该服务。自动整理背景会另发最近最多 40 条消息及译文。可在下方调整范围。</p>
-        <a href="https://github.com/akakenle/tg-translate/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">查看隐私政策</a>
-        <label><input type="checkbox" id="f-consent">我同意按以上范围向此接口发送数据。</label>
-      </div>
-      <p class="error" id="f-error" role="alert" hidden></p>
-      <div class="actions">
-        <button type="submit" class="primary">保存并测试</button>
-        <button type="button" id="cancel">取消</button>
-      </div>
-    </form>
-  </section>
+#connections { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+#connections:empty { display: none; }
+#connections li { border: 1px solid var(--line); border-radius: 11px; padding: 11px 14px; display: grid; gap: 8px; }
+#connections li:has(input:checked) { border-color: var(--accent); }
+.conn { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.conn > label { display: flex; align-items: center; gap: 11px; flex: 1 1 260px; min-width: 0; cursor: pointer; }
+.conn .names { min-width: 0; display: grid; }
+.conn .names > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn .names b { font-weight: 600; }
+.conn .buttons { display: flex; gap: 6px; }
+.conn .buttons button { padding: 5px 11px; font-size: 14px; }
+.result { font-size: 14px; overflow-wrap: anywhere; }
+.result .ok { color: var(--ok); }
+.error { color: var(--error); margin: 0; overflow-wrap: anywhere; }
+.error small { color: inherit; opacity: .85; }
+.warn { color: var(--error); }
 
-  <section aria-labelledby="t-trial" id="trial">
-    <h2 id="t-trial">试译</h2>
-    <p class="hint">每行一条消息，自己发的以「我：」开头。可以贴一段真实对话（最多 40 行），看哪个模型翻得好、回得快。</p>
-    <textarea id="trial-text" rows="6" aria-label="试译内容"></textarea>
-    <div class="row">
-      <div id="trial-connections" class="checks"></div>
-      <button type="button" id="trial-run" class="primary">试译</button>
-    </div>
-    <div id="trial-results"></div>
-  </section>
+#editor { border: 1px solid var(--line); border-radius: 11px; padding: 16px; display: grid; gap: 14px; }
+details { display: grid; }
+summary { cursor: pointer; color: var(--sub); }
+details[open] > :not(summary) { margin-top: 12px; }
 
-  <section aria-labelledby="t-lang">
-    <h2 id="t-lang">翻译</h2>
-    <label class="inline">默认译成
-      <select id="target"></select>
-      <input id="target-custom" type="text" maxlength="60" placeholder="例如：粤语口语" aria-label="自定义目标语言" hidden>
-    </label>
-    <fieldset>
-      <legend>我看得懂，不用翻译</legend>
-      <div id="read-langs" class="checks"></div>
-    </fieldset>
-    <fieldset>
-      <legend>自动翻译</legend>
-      <div class="checks">
-        <label><input type="checkbox" data-kind="private">私聊</label>
-        <label><input type="checkbox" data-kind="group">群</label>
-        <label><input type="checkbox" data-kind="channel">频道、收藏夹</label>
-      </div>
-      <small>每个对话也可以单独开关：点对话顶栏上的「译」。</small>
-    </fieldset>
-    <label><span>翻译要求<span class="optional">（选填，对所有对话生效）</span></span>
-      <textarea id="instructions" rows="2" maxlength="4000" placeholder="例如：保留对方的敬语语气"></textarea>
-    </label>
-    <label><span>固定译法<span class="optional">（选填，每行一条）</span></span>
-      <textarea id="glossary" rows="4" maxlength="20000" placeholder="견적 = quotation&#10;田中さん = Tanaka-san"></textarea>
-    </label>
-  </section>
-
-  <section aria-labelledby="t-context">
-    <h2 id="t-context">上下文</h2>
-    <label class="inline">每次带上前面
-      <input id="context-size" type="number" min="0" max="40" step="1"> 条消息
-    </label>
-    <label class="inline"><input id="auto-summary" type="checkbox">自动整理每个对话的背景</label>
-    <small>每多出 12 条新译文，会把最近最多 40 条消息和译文发给同一模型整理背景。上面的前文条数设为 0 时，这个开关仍然有效。可在对话面板查看和修改背景。</small>
-    <label class="inline">最多同时
-      <input id="concurrency" type="number" min="1" max="8" step="1"> 个请求
-    </label>
-  </section>
-
-  <section aria-labelledby="t-data">
-    <h2 id="t-data">数据</h2>
-    <p class="hint">翻译时，要翻译的消息、附近的聊天内容（包括你发的）、对话背景、翻译要求和用得到的固定译法，会发到你填的接口。扩展在本机浏览器保存 key、译文和对话背景。Telegram 官方通知（登录验证码）不会被读取。</p>
-    <div class="actions">
-      <button type="button" id="clear-cache">清空已保存的译文</button>
-      <button type="button" id="clear-chats">清空所有对话的单独设置和背景</button>
-    </div>
-  </section>
-</main>
-</body>
-</html>
+#trial-results { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+#trial-results:empty { display: none; }
+.card { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card h3 { overflow-wrap: anywhere; }
+.card dl { margin: 0; display: grid; gap: 8px; }
+.card dt { color: var(--sub); font-size: 13px; overflow-wrap: anywhere; }
+.card dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 
 .consent { background: var(--bg); padding: 14px; border-radius: 10px; font-size: 14px; }
 .consent p { margin: 6px 0; }

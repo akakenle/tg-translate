@@ -15,6 +15,9 @@ export default async function(shots) {
     const stored = () => s.stored('settings');
     const url = page.locator('#f-url'), urlNote = page.locator('#f-url-note'), modelInput = page.locator('#f-model');
 
+    t.ok('设置页加载品牌图标和布局样式', await page.evaluate(() =>
+      document.querySelector('header img').naturalWidth === 48 && getComputedStyle(document.querySelector('main')).display === 'grid'));
+
     // 填表
     t.ok('第一次打开就显示添加接口的表单', await page.locator('#editor').isVisible() && !await page.locator('#trial').isVisible());
     await page.locator('#f-preset').selectOption({label: 'Anthropic 官方'});

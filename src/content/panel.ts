@@ -1,4 +1,5 @@
 /** 对话顶栏上的按钮，和点开后的面板。 */
+import icon from '../../assets/icon.svg';
 import {h} from '../shared/h';
 import {LANGUAGES, languageLabel} from '../shared/languages';
 import {connectionLabel} from '../shared/settings';
@@ -25,18 +26,14 @@ export interface PanelActions {
   openOptions(): void;
 }
 
-const ICON = 'M7.5 3.6h9a3.9 3.9 0 0 1 3.9 3.9v9a3.9 3.9 0 0 1-3.9 3.9h-9a3.9 3.9 0 0 1-3.9-3.9v-9a3.9 3.9 0 0 1 3.9-3.9Z';
-
 const BUTTON_CSS = `
   :host { ${THEME} display: inline-flex; flex: none; align-items: center; justify-content: center; }
   button { all: unset; box-sizing: border-box; position: relative; width: 40px; height: 40px; border-radius: 50%;
     display: grid; place-items: center; color: var(--sub); cursor: pointer; }
   button:hover { background: color-mix(in srgb, var(--sub) 12%, transparent); }
   button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
-  button.on { color: var(--accent); }
-  svg { width: 24px; height: 24px; display: block; }
-  text { font: 600 12.5px system-ui, sans-serif; fill: currentColor; }
-  path { fill: none; stroke: currentColor; stroke-width: 1.7; }
+  img { width: 26px; height: 26px; display: block; }
+  button:not(.on) img { filter: grayscale(1); opacity: .65; }
   i { position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
     box-shadow: 0 0 0 2px var(--surface); opacity: 0; }
   .busy i { opacity: 1; animation: blink 1s infinite ease-in-out; }
@@ -102,7 +99,7 @@ export class Panel {
     const button = shadowHost('div', BUTTON_CSS);
     this.button = button.host;
     this.toggle = h('button', {type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => this.setOpen(!this.open)});
-    this.toggle.append(icon(), h('i'));
+    this.toggle.append(h('img', {src: icon, alt: '', draggable: 'false'}), h('i'));
     button.root.append(this.toggle);
 
     const panel = shadowHost('div', PANEL_CSS);
@@ -253,20 +250,4 @@ export class Panel {
       save();
     }
   }
-}
-
-function icon(): SVGSVGElement {
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(NS, 'path');
-  path.setAttribute('d', ICON);
-  const text = document.createElementNS(NS, 'text');
-  text.setAttribute('x', '12');
-  text.setAttribute('y', '16.5');
-  text.setAttribute('text-anchor', 'middle');
-  text.textContent = '译';
-  svg.append(path, text);
-  return svg;
 }

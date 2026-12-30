@@ -25,6 +25,8 @@ export default async function(shots) {
     await page.waitForSelector('a.chatlist-chat[data-peer-id="777"]', {timeout: 20_000});
     await chat(777);
     await t.until('打开对话后翻译完成', settled);
+    t.ok('顶栏显示内嵌的双向箭头图标', await button.locator('img').evaluate((img) =>
+      img.complete && img.naturalWidth > 0 && img.src.startsWith('data:image/svg+xml')));
     t.ok('按钮提示当前状态', await button.getAttribute('title') === '正在自动翻译成英语', await button.getAttribute('title'));
 
     // 键盘与草稿

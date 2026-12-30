@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TG Translate — Telegram 双向翻译",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "在 Telegram 网页版对照阅读原文与译文，按对方语言翻译回复并填入草稿。使用自己的模型接口，支持按对话设置背景和术语。",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1DBsPWG0x+CbzjadnHCFKz0hhQKlXhLnl1qpk9U3ykt6AqYkw6z+iiDvfnFTYMDtqw5RlCiq4l2G3/65sRNw1in2ihfeNtRdaZ2BjB467GMyhx9kLYWfWPBr8wfQA2rlfu2vR33SddpKrLOfOI9swIbDSQL4zhCSBonHr/M93GcKbniNPM0lWIg9HO9+bDUsaCOAqxnk8iJq25mWWV9Dre1b9ZNEjlthg1NaeaUNS+5lngZDrhHXH6aD5rjYl2do487iyJzBRMkhUhisLklRNUYRUDnEFRqbhiyUZDjfIBxU9hI0esUXo0WgDLrBSfiTX00T1h/afbLm3xK/AeB9IwIDAQAB",
   "minimum_chrome_version": "144",

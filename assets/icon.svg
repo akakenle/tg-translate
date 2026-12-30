@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41a6ee"/><stop offset="1" stop-color="#1c74cf"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0.36" y2="1"><stop offset="0" stop-color="#39aff8"/><stop offset="1" stop-color="#1364df"/></linearGradient></defs>
   <path fill="url(#g)" d="M34 6h60a28 28 0 0 1 28 28v46a28 28 0 0 1-28 28H60L35.5 122.6A4 4 0 0 1 29 119.4V107.6A28 28 0 0 1 6 80V34A28 28 0 0 1 34 6Z"/>
-  <text x="64" y="81" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="700" font-size="66" text-anchor="middle" fill="#fff">译</text>
+  <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+    <path d="M32 42H96M81 27l15 15-15 15"/>
+    <path d="M96 72H32M47 57 32 72l15 15"/>
+  </g>
 </svg>
