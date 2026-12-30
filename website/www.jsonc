@@ -1,0 +1,8 @@
+{
+  "name": "tgtranslate-www",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.tgtranslate.app", "custom_domain": true }],
+  "assets": {"directory": "./www"}
+}

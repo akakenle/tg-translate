@@ -1,0 +1,68 @@
+import {chromium} from 'playwright';
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import {fileURLToPath} from 'node:url';
+
+const root = new URL('./dist/',import.meta.url);
+const urls = [...readFileSync(new URL('sitemap.xml',root),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+assert(urls.length>1 && new Set(urls).size===urls.length);
+const errors = [];
+const b=await chromium.launch();
+try {
+ const p=await b.newPage({locale:'zh-CN'});
+ p.on('pageerror',e=>errors.push(String(e)));
+ p.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(0,120))});
+ if(!process.env.LIVE) await p.route('**/*', async route=>{
+   const {origin,pathname}=new URL(route.request().url());
+   if(origin!=='https://tgtranslate.app')return route.abort();
+   const file=new URL('.'+pathname+(pathname.endsWith('/')?'index.html':''),root);
+   if(!file.href.startsWith(root.href)) return route.abort();
+   await route.fulfill({path:fileURLToPath(file)});
+ });
+ const titles=new Set();
+ for(const url of urls){
+  const response=await p.goto(url);
+  assert.equal(response.status(),200,url);
+  const result = await p.evaluate(()=>({
+    title:document.title,lang:document.documentElement.lang,
+    canonical:document.querySelector('link[rel=canonical]').href,
+    alternates:Object.fromEntries(Array.from(document.querySelectorAll('link[hreflang]'),n=>[n.hreflang,n.href])),
+    schema:JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
+    links:[...document.querySelectorAll('a[hreflang]')].map(n=>n.href),
+    headings:document.querySelectorAll('h1').length
+  }));
+  titles.add(result.title);
+  assert.equal(result.canonical,url);
+  assert.equal(result.headings,1);
+  assert.equal(result.schema['@graph'][2].url,url);
+  assert.equal(result.alternates[result.lang],url);
+  assert.equal(result.alternates['x-default'],'https://tgtranslate.app/');
+  for(const u of urls) assert(result.links.includes(u) && Object.values(result.alternates).includes(u));
+  if(result.lang==='en') assert.equal(await p.locator('#suggest').getAttribute('href'),'https://tgtranslate.app/zh-hans/');
+  for(const width of [1440,1024,768,390,320]) {
+   await p.setViewportSize({width,height:830});
+   const problem=await p.evaluate(async()=>{
+    await document.fonts.ready;
+    // The background halo extends beyond the clipped hero. Check the viewport and content boxes.
+    return [document.documentElement,...document.querySelectorAll('.bar,.copy,h1,.chat,.thread,.draft,.reply,.bubble,.vendors,li,.questions')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>[el.tagName,el.className,el.scrollWidth-el.clientWidth]);
+   });
+   if(problem.length)errors.push([result.lang,width,problem]);
+  }
+  await p.locator('#languages summary').click();
+  await p.keyboard.press('Escape');
+  assert(!await p.locator('.menu').isVisible());
+  await p.locator('#source').selectOption({index:1});
+  await p.locator('#play').click();
+  await p.locator('.ready #reset').waitFor({timeout:2000});
+  await p.locator('#reset').click();
+  await p.locator('[data-slide="03-panel"]').click();
+  await p.locator('#preview').click();
+  await p.waitForFunction(()=>document.querySelector('dialog img').naturalWidth===1280,null,{timeout:10000});
+  await p.keyboard.press('Escape');
+  await p.locator('#faq summary').first().click();
+  assert(await p.locator('#faq details p').first().isVisible());
+ }
+ assert.equal(titles.size,urls.length);
+ console.log('Pages checked:',urls.length,'Errors:',JSON.stringify(errors));
+ assert.equal(errors.length,0);
+}finally{await b.close()}

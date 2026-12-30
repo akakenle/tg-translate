@@ -2,7 +2,7 @@
 
 在 Telegram Web K 和 Web A 里对照阅读原文与译文。你用自己的语言写回复，按一次回车翻译到 Telegram 草稿，确认后再按一次发送。
 
-[下载解压版](https://github.com/akakenle/tg-translate/releases/latest) · [隐私政策](PRIVACY.md) · [反馈问题](https://github.com/akakenle/tg-translate/issues)
+[官网](https://tgtranslate.app/zh-hans/) · [English](https://tgtranslate.app/) · [下载解压版](https://github.com/akakenle/tg-translate/releases/latest) · [隐私政策](PRIVACY.md) · [反馈问题](https://github.com/akakenle/tg-translate/issues)
 
 这是独立开源的 Chrome 扩展，与 Telegram 官方无隶属或授权关系。
 
@@ -99,6 +99,10 @@ npm run package      # 输出本地解压版和 Chrome 网上应用店版到 rel
 | `src/options/` | 设置页和各家服务的预设地址 |
 | `src/shared/` | 设置的读写、语言判断、消息格式 |
 
+
+## 官网
+
+官网提供多语言介绍、交互示例和安装指南。构建、测试和部署见 [website/README.md](website/README.md)。
 
 ## 许可与反馈
 

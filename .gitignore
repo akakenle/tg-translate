@@ -13,3 +13,5 @@ release/
 *.crx
 *.zip
 .DS_Store
+.wrangler/
+website/.indexnow

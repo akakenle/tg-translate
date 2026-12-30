@@ -7,6 +7,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "site:build": "node website/build.mjs",
+    "site:test": "npm run site:build && node website/check.mjs",
     "package": "node build.mjs && node build.mjs --store && python3 scripts/package.py",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
