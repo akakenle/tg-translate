@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-test/
+dist-test-closed/
+e2e/clients/
+e2e/shots/
+
+dist-store/
+release/
+.env
+.env.*
+*.pem
+*.crx
+*.zip
+.DS_Store
