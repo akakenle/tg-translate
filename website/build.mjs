@@ -51,6 +51,20 @@ const demos = {
  'zh-Hans':['简体中文','你明天有空吗？','有呀！','那我们三点在咖啡馆见吧！','好，到时候见！']
 };
 const shots=['01-chat','02-reply','03-panel'];
+const guides=JSON.parse(readFileSync(join(root,'guides.json'),'utf8'));
+function setupHelp(tag){
+ const guide=guides[tag];
+ if(!guide)return '';
+ const clip='/assets/draft-'+tag+'.mp4';
+ if(!existsSync(join(root,'public',clip))) throw Error('Missing demo: '+clip);
+ const labelText=text=>html(text).replace(/[\p{Script=Han}，]+/gu,word=>`<b lang="zh-Hans">${word}</b>`);
+ return `<div class="help">
+ <details id="settings"><summary>${icon('tune')}${html(guide.title)}${icon('down',18)}</summary>
+ <dl>${guide.rows.map(([title,body])=>`<div><dt>${html(title)}</dt><dd>${labelText(body)}</dd></div>`).join('')}</dl>
+ </details>
+ <a href="${clip}" target="_blank" rel="noopener noreferrer">${html(guide.video)} ${icon('arrow',17)}</a>
+ </div>`;
+}
 const json = o=>JSON.stringify(o).replaceAll('<','\\u003c');
 const label = l=>`<a lang="${l.tag}" dir="auto" hreflang="${l.tag}" href="${l.path}">${html(l.native)}</a>`;
 function page(l){
@@ -145,12 +159,13 @@ ${shots.map((file,i)=>`<article><h3><button type="button" data-slide="${file}" d
 </div><dialog id="full"><button aria-label="${close}">×</button><img alt=""></dialog></section>
 <section class="install" id="setup"><div class="wrap section"><h2>${start}</h2>
 <ol>${[0,1,2].map(i=>`<li><h3>${setup[i*2]}</h3><p>${setup[2*i+1]}</p>${i===0?cta:i===2?'<a href="https://web.telegram.org/k/">Telegram Web K ↗</a> · <a href="https://web.telegram.org/a/">Web A ↗</a>':''}</li>`).join('')}</ol>
+${setupHelp(tag)}
 </div></section>
 <section class="section wrap questions" id="faq"><h2>${faqTitle}</h2>
 <div>${[0,1,2,3].map(i=>`<details><summary>${faqs[i*2]}${icon('plus')}</summary><p>${faqs[i*2+1]}</p></details>`).join('')}</div></section>
 </main>
 <footer class="wrap"><div>${logo}<p>${independent}</p></div>
-<div class="legal"><a href="${github}/blob/main/PRIVACY.md">${privacy}</a><a href="${github}/issues">${support}</a><a href="${github}">GitHub ↗</a></div>
+<div class="legal"><a href="${github}/blob/main/PRIVACY.md${tag.startsWith('zh')?'':'#english'}">${privacy}</a><a href="${github}/issues">${support}</a><a href="${github}">GitHub ↗</a></div>
 <details class="all"><summary>${icon('globe',16)}${language} (${locales.length}) ${icon('down',14)}</summary><div>${locales.map(label).join('')}</div></details></footer>
 </body></html>\n`;
 }

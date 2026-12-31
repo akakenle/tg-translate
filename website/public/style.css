@@ -125,6 +125,19 @@ li h3{line-height:1.38}
 li p{margin:13px 0 24px;font-size:16px}
 li a{font-size:14px;color:var(--blue);font-weight:720}
 li .btn{display:inline-flex;color:white;min-height:46px}
+.help{margin-top:36px;background:white;border:1px solid #d7e4f7;border-radius:18px;display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 24px;padding:0 22px}
+.help details{flex:1 1 340px;min-width:0}
+.help summary,.help>a{display:flex;gap:10px;align-items:center;font-weight:720;line-height:1.5;padding:18px 0}
+.help summary svg,.help>a,.help summary:hover{color:var(--blue)}
+.help summary svg:last-child{margin-inline-start:auto}
+.help details[open] summary svg:last-child{transform:rotate(180deg)}
+.help details[open]{flex-basis:100%}
+.help dl{padding:22px 0;display:grid;gap:22px 5%;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));border-block:1px solid var(--line);margin:0}
+.help dt{font-weight:750}
+.help dd{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
+.help b{white-space:nowrap;font-weight:600;color:#124f97;background:#eef5ff;padding-inline:3px}
+.help>a{font-size:15px;align-self:center}
+.help>a:hover{text-decoration:underline}
 .questions{display:grid;grid-template-columns:1fr 1.65fr;gap:7%}
 .questions h2{text-align:start;margin-bottom:0}
 .questions details{border-bottom:1px solid var(--line);padding-block:23px}

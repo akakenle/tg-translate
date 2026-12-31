@@ -63,3 +63,11 @@ if (document.documentElement.lang === 'en') {
     suggest.hidden=false;
   }
 }
+
+// Allow a link to the localized controls to open the correct section.
+function showSettings(){
+  const settings = $('#settings');
+  if (settings && location.hash === '#settings') settings.open = true;
+}
+window.addEventListener('hashchange', showSettings);
+showSettings();

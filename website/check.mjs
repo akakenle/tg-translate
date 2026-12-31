@@ -60,6 +60,21 @@ try {
    });
    if(problem.length)errors.push([result.lang,width,problem]);
   }
+  const guide = ['en','es','pt','ru'].includes(result.lang);
+  assert.equal(await p.locator('#settings').count(), guide ? 1 : 0);
+  if(guide){
+   await p.locator('#settings summary').click();
+   assert.equal(await p.locator('#settings dt').count(),4);
+   assert(await p.locator('#settings dd').first().isVisible());
+   assert.equal(await p.locator('.help a').getAttribute('href'),'/assets/draft-'+result.lang+'.mp4');
+   for(const width of [320,768,1440]){
+    await p.setViewportSize({width,height:830});
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url);
+   }
+   await p.locator('#settings summary').click();
+   await p.goto(url+'#settings');
+   await p.locator('#settings[open]').waitFor({timeout:3000});
+  }
   await p.locator('#languages summary').click();
   await p.keyboard.press('Escape');
   assert(!await p.locator('.menu').isVisible());
