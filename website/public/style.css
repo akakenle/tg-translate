@@ -17,7 +17,7 @@ img{display:block;max-width:100%;height:auto}
 [hidden]{display:none!important}
 .wrap{width:min(1176px,90%);margin-inline:auto}
 .topbar{background:white;position:relative;z-index:10;border-bottom:1px solid #edf1f7}
-.bar,.brand,.tools,.github,nav,.bar summary,.actions,.meta,.tag,.btn,.meta span,.vendors,.vendors>div,.chatbar,.pair,.reply,.draft,.reply b,.legal,footer,.all summary,.options button,#copy{display:flex;align-items:center}
+.bar,.brand,.tools,.github,nav,.bar summary,.actions,.meta,.tag,.btn,.meta span,.vendors,.vendors>div,.chatbar,.pair,.reply,.draft,.reply b,.legal,footer,.all summary,.options button{display:flex;align-items:center}
 .bar,footer,.vendors{justify-content:space-between}
 .bar{height:80px;gap:20px;font-size:15px;font-weight:660}
 .brand{gap:9px;font-size:21px;font-weight:800;letter-spacing:-.85px;direction:ltr;white-space:nowrap}
@@ -36,7 +36,6 @@ nav a:hover,.bar summary:hover,.legal a:hover,.all a:hover,.all summary:hover{co
 .hero{display:grid;grid-template-columns:1.09fr 1fr;gap:5.4%;align-items:center;padding:88px 0 87px;min-height:654px}
 .copy{position:relative;z-index:2;min-width:0}
 .tag{gap:9px;font-size:13px;font-weight:710;width:fit-content;line-height:22px;border-radius:100px;padding:6px 13px 6px 9px;background:#ffffffcf;box-shadow:0 2px 6px #33537e08;border:1px solid #dae6f4;color:#41536c}
-.tag span{font-size:12px;font-weight:700;line-height:14px;color:#356abc;border-inline-start:1px solid #dae2ed;padding-inline-start:10px}
 h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:1.14;text-wrap:balance}
 h1{font-size:clamp(44px,4.95vw,66px);letter-spacing:-.063em;line-height:1.1;margin:26px 0 24px}
 h1 span,h1 em{display:block}
@@ -124,10 +123,8 @@ li{counter-increment:item;border-top:1px solid #cedff4}
 li:before{display:block;margin:24px 0 19px;content:"0" counter(item);color:var(--blue);font-weight:780;font-size:15px}
 li h3{line-height:1.38}
 li p{margin:13px 0 24px;font-size:16px}
-code{font-size:14px;overflow-wrap:anywhere}
-li a,#copy{font-size:14px;color:var(--blue);font-weight:720}
+li a{font-size:14px;color:var(--blue);font-weight:720}
 li .btn{display:inline-flex;color:white;min-height:46px}
-#copy{gap:8px}
 .questions{display:grid;grid-template-columns:1fr 1.65fr;gap:7%}
 .questions h2{text-align:start;margin-bottom:0}
 .questions details{border-bottom:1px solid var(--line);padding-block:23px}

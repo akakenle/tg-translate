@@ -7,11 +7,11 @@ const out = join(root, 'dist');
 const site = 'https://tgtranslate.app';
 const github = 'https://github.com/akakenle/tg-translate';
 const version = JSON.parse(readFileSync(join(root, '../package.json'))).version;
-const download = github + '/releases/download/v' + version + '/tg-translate-' + version + '-unpacked.zip';
+const store = 'https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg';
 const html = t => t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const load = file => {
   const rows = readFileSync(join(root,'locales',file),'utf8').trim().split(/\r?\n/).map(s=>s.split('|').map(x=>x.trim()));
-  const sizes = [5,1,8,9,7,7,9,9];
+  const sizes = [5,1,8,9,7,7,9,7];
   if(rows.length!==sizes.length || rows.some((r,i)=> r.length!==sizes[i] || r.some(x=>!x))) throw Error(file+' '+rows.map(r=>r.length));
   const [tag,native] = rows[0];
   if(Intl.getCanonicalLocales(tag)[0]!==tag) throw Error(tag);
@@ -25,7 +25,6 @@ const links = locales.map(l=>`<link rel="alternate" hreflang="${l.tag}" href="${
 const draw = {
   globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   arrow:'<path d="M6 18 18 6M7 6h11v11"/>',down:'<path d="m6 9 6 6 6-6"/>',
-  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>',
   book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
   code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>',
   github:'<path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.13c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.14.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.53-.29-5.19-1.27-5.19-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.3 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03a4.4 4.4 0 0 1 1.18 3.07c0 4.38-2.67 5.35-5.21 5.63.41.36.78 1.06.78 2.14v3.1c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/>',
@@ -37,7 +36,6 @@ const draw = {
   clip:'<path d="M20 11 11 20A5.7 5.7 0 0 1 3 12L13 2a4 4 0 0 1 6 6L9 18a2.2 2.2 0 0 1-3-3l9-9"/>',
   smile:'<circle cx="12" cy="12" r="9"/><path d="M9 10v.5m6-.5v.5M8.5 14q3.5 4 7 0"/>',
   send:'<path d="M2 11 22 3l-7 19-4-8-9-3zM11 14 22 3"/>',
-  copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/>',
   chat:'<path d="M2 5q0-2 2-2h16q2 0 2 2v11q0 2-2 2H9l-5 4v-4q-2 0-2-2zM7 8h10M7 13h6"/>',
   tune:'<path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
   zoom:'<path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/>',
@@ -57,9 +55,9 @@ const json = o=>JSON.stringify(o).replaceAll('<','\\u003c');
 const label = l=>`<a lang="${l.tag}" dir="auto" hreflang="${l.tag}" href="${l.path}">${html(l.native)}</a>`;
 function page(l){
  const {tag,path,url,native}=l;
- const [[,,keyword,headline,accent],[description],[features,guide,faq,downloadLabel,steps,free,key,language],
+ const [[,,keyword,headline,accent],[description],[features,guide,faq,installLabel,steps,free,key,language],
  [online,placeholder,translate,tryIt,reset,q1,q2,answer,draft],[how,...items],[start,...setup],[faqTitle,...faqs],
- [privacy,support,independent,zoom,close,works,extension,copy,copied]]=l.rows.map(row=>row.map(html));
+ [privacy,support,independent,zoom,close,works,extension]]=l.rows.map(row=>row.map(html));
  const rtl=['ar','fa','ur','he'].includes(tag);
  const snippet=keyword+' — '+description;
  const title=keyword+' | TG Translate';
@@ -70,10 +68,10 @@ function page(l){
   {'@type':'WebSite','@id':site+'/#site',name:'TG Translate',url:site+'/',inLanguage:locales.map(x=>x.tag)},
   {'@type':'WebPage','@id':url+'#page',url,name:keyword,inLanguage:tag,isPartOf:{'@id':site+'/#site'},mainEntity:{'@id':url+'#extension'}},
   {'@type':'SoftwareApplication','@id':url+'#extension',name:'TG Translate',url,description:l.rows[1][0],
-   applicationCategory:'CommunicationApplication',operatingSystem:'Windows, macOS, Linux, ChromeOS',softwareRequirements:'Google Chrome 144+',softwareVersion:version,
-   image:site+'/assets/01-chat.png',screenshot:shots.map(f=>site+'/assets/'+f+'.png'),downloadUrl:download,license:github+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:github+'/releases/latest'}}
+   applicationCategory:'CommunicationApplication',operatingSystem:'Windows, macOS, Linux, ChromeOS',softwareRequirements:'Google Chrome 144+',
+   image:site+'/assets/01-chat.png',screenshot:shots.map(f=>site+'/assets/'+f+'.png'),installUrl:store,license:github+'/blob/main/LICENSE',offers:{'@type':'Offer',price:'0',priceCurrency:'USD',url:store}}
  ]};
- const cta=`<a class="btn primary" href="${download}">${icon('download',21)}${downloadLabel}</a>`;
+ const cta=`<a class="btn primary" href="${store}" target="_blank" rel="noopener noreferrer">${installLabel}${icon('arrow',19)}</a>`;
  const bubble=(n,t,time)=>`<div class="bubble"><div class="original" lang="${code}" data-msg="${n}">${t}</div><div class="translated" dir="auto">${n===1?q1:q2}</div><time>${time}</time></div>`;
  return `<!doctype html>
 <html lang="${tag}" dir="${rtl?'rtl':'ltr'}">
@@ -114,7 +112,7 @@ ${links}
 <main>
 <section class="intro"><div class="wrap hero">
 <div class="copy">
-<div class="tag">${icon('chrome',19)} ${extension} <span>v${version}</span></div>
+<div class="tag">${icon('chrome',19)} ${extension}</div>
 <h1><span>${headline}</span> <em>${accent}</em></h1>
 <p>${description}</p>
 <div class="actions">${cta}<a class="btn secondary" href="#setup">${icon('book')}${steps}</a></div>
@@ -146,7 +144,7 @@ ${shots.map((file,i)=>`<article><h3><button type="button" data-slide="${file}" d
 </div><button id="preview" aria-label="${zoom}"><img src="/assets/01-chat.png?v=${version}" width="1280" height="800" loading="lazy" alt="${items[0]}"><i>${icon('zoom')}</i></button>
 </div><dialog id="full"><button aria-label="${close}">×</button><img alt=""></dialog></section>
 <section class="install" id="setup"><div class="wrap section"><h2>${start}</h2>
-<ol>${[0,1,2].map(i=>`<li><h3>${setup[i*2]}</h3><p>${setup[2*i+1].replace('chrome://extensions','<code dir="ltr">chrome://extensions</code>')}</p>${i===0?cta:i===1?`<button id="copy" data-copy="${copy}" data-done="${copied}">${icon('copy',17)}<span>${copy}</span></button>`:'<a href="https://web.telegram.org/k/">Telegram Web K ↗</a> · <a href="https://web.telegram.org/a/">Web A ↗</a>'}</li>`).join('')}</ol>
+<ol>${[0,1,2].map(i=>`<li><h3>${setup[i*2]}</h3><p>${setup[2*i+1]}</p>${i===0?cta:i===2?'<a href="https://web.telegram.org/k/">Telegram Web K ↗</a> · <a href="https://web.telegram.org/a/">Web A ↗</a>':''}</li>`).join('')}</ol>
 </div></section>
 <section class="section wrap questions" id="faq"><h2>${faqTitle}</h2>
 <div>${[0,1,2,3].map(i=>`<details><summary>${faqs[i*2]}${icon('plus')}</summary><p>${faqs[i*2+1]}</p></details>`).join('')}</div></section>

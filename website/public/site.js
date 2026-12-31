@@ -48,18 +48,6 @@ preview.onclick=()=>{
 };
 full.onclick=()=>full.close();
 
-const copy=$('#copy');
-copy.onclick=async()=>{
-  const code=$('code');
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    copy.querySelector('span').textContent=copy.dataset.done;
-    setTimeout(()=>copy.querySelector('span').textContent=copy.dataset.copy,2000);
-  } catch {
-    window.getSelection().selectAllChildren(code);
-  }
-};
-
 // Keep every URL in its original language. Offer a direct link to the visitor's preferred edition.
 if (document.documentElement.lang === 'en') {
   const preferred = navigator.language.toLowerCase();

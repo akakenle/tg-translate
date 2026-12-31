@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const root = new URL('./dist/',import.meta.url);
 const urls = [...readFileSync(new URL('sitemap.xml',root),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert(urls.length>1 && new Set(urls).size===urls.length);
+const store = 'https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg';
 const errors = [];
 const b=await chromium.launch();
 try {
@@ -34,7 +35,18 @@ try {
   titles.add(result.title);
   assert.equal(result.canonical,url);
   assert.equal(result.headings,1);
-  assert.equal(result.schema['@graph'][2].url,url);
+  const app=result.schema['@graph'].find(entry=>entry['@type']==='SoftwareApplication');
+  assert.equal(app.url,url);
+  assert.equal(app.installUrl,store);
+  assert.equal(app.offers.url,store);
+  for (const area of ['.hero','#setup']) {
+    const cta=p.locator(area+' a.primary');
+    assert.equal(await cta.count(),1);
+    assert.equal(await cta.getAttribute('href'),store);
+    assert.equal(await cta.getAttribute('target'),'_blank');
+    assert(await cta.isVisible());
+  }
+  assert.doesNotMatch(await response.text(),/chrome:\/\/extensions|releases\/download|\.zip\b|\bdownloadUrl\b/i);
   assert.equal(result.alternates[result.lang],url);
   assert.equal(result.alternates['x-default'],'https://tgtranslate.app/');
   for(const u of urls) assert(result.links.includes(u) && Object.values(result.alternates).includes(u));
