@@ -1,8 +1,36 @@
-# TG Translate · Telegram 双向翻译
+# TG Translate · Two-way translation for Telegram Web
+
+[Try the demo](https://tgtranslate.app/) · [Add to Chrome](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) · [Español](https://tgtranslate.app/es/#setup) · [Português](https://tgtranslate.app/pt/#setup) · [Русский](https://tgtranslate.app/ru/#setup) · [简体中文](#中文说明)
+
+Read the translation under each message in Telegram Web K or A. Write in your language and press **Enter in the upper translation box**. The reply appears in Telegram’s editable draft. Check the names, numbers and dates before you send.
+
+> **“¿Llega el viernes?”** means “Will it arrive on Friday?” If Friday is the shipping date, you can write “It ships Friday and should arrive Monday.” Check the Spanish draft before sending it.
+
+The extension is free and [MIT-licensed](LICENSE). Bring an Anthropic Messages-compatible endpoint or run a model locally with [LM Studio](https://lmstudio.ai/docs/developer/anthropic-compat) or Ollama. Hosted providers may charge for API calls. The [interactive demo](https://tgtranslate.app/) uses sample messages and needs no account or API key.
+
+## Try it in one chat
+
+1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) on desktop Chrome 144+. The settings screen is in Simplified Chinese. The labels below match the controls.
+2. **Choose what to share before connecting.** Under **自动翻译** (automatic translation), uncheck **私聊** (private chats) and **群** (groups). Both are on by default. Leave channels off. Set **每次带上前面** (previous messages) to 0 and turn off **自动整理每个对话的背景** (automatic summaries) to limit context.
+3. Under **默认译成** (translate into), choose **英语** for English. Under **我看得懂，不用翻译**, uncheck any language you want translated. English and Chinese are skipped by default.
+4. In **接口** (connection), choose **服务** (provider). Check **接口地址** (base URL), **key** and **模型** (model ID). For a local example, load a model, start the LM Studio server and select **LM Studio（本机）**. If authentication is off, enter `local` in the key field. Review the data notice, consent if you agree and select **保存并测试** (save and test).
+5. Reload [Web K](https://web.telegram.org/k/) or [Web A](https://web.telegram.org/a/). In a test chat, click the two arrows at the top and enable **翻译这个对话**. Try a reply with an empty Telegram draft. Use **Shift + Enter** for a line break. Only use Telegram’s send shortcut when you’re ready.
+
+**Privacy.** Your browser sends text for translation, submitted replies and selected context directly to the configured model service. By default this can include 15 previous messages and a separate summary request with up to 40 messages and translations. Telegram may sync drafts across devices. Only use chats you have permission to share. [Privacy details](PRIVACY.md#english)
+
+## Build and contribute
+
+Use Node.js 24 and npm. Run `npm ci`, `npm run typecheck`, `npm test` and `npm run build`. Load the resulting `dist/` folder as an unpacked extension in Chrome’s developer mode. Disable any other copy first to avoid duplicate requests. The [browser tests](e2e/README.md) need a separate setup.
+
+[Report an issue](https://github.com/akakenle/tg-translate/issues) with your Web K/A version and a fictional example. Leave out real messages, identifiers and API keys. This independent project is unaffiliated with Telegram.
+
+---
+
+## 中文说明
 
 在 Telegram Web K 和 Web A 里对照阅读原文与译文。你用自己的语言写回复，按一次回车翻译到 Telegram 草稿，确认后再按一次发送。
 
-[官网](https://tgtranslate.app/zh-hans/) · [English](https://tgtranslate.app/) · [下载解压版](https://github.com/akakenle/tg-translate/releases/latest) · [隐私政策](PRIVACY.md) · [反馈问题](https://github.com/akakenle/tg-translate/issues)
+[Chrome 网上应用店](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) · [官网](https://tgtranslate.app/zh-hans/) · [English](https://tgtranslate.app/) · [下载解压版](https://github.com/akakenle/tg-translate/releases/latest) · [隐私政策](PRIVACY.md) · [反馈问题](https://github.com/akakenle/tg-translate/issues)
 
 这是独立开源的 Chrome 扩展，与 Telegram 官方无隶属或授权关系。
 
@@ -13,6 +41,8 @@
 ![模拟聊天中的双向翻译](store/01-chat.png)
 
 ## 安装
+
+推荐从 [Chrome 网上应用店](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme)安装，确认权限后按下文第 3 步配置。要手动安装 GitHub 解压版，请从第 1 步开始。
 
 1. 在 [Releases](https://github.com/akakenle/tg-translate/releases/latest) 下载以 `-unpacked.zip` 结尾的安装包，解压到固定文件夹，之后不要删。
 2. Chrome 打开 `chrome://extensions`，打开右上角的「开发者模式」（以后也要一直开着，关掉的话扩展会被停用），点「加载未打包的扩展程序」，选这个文件夹（里面能直接看到 `manifest.json`）。

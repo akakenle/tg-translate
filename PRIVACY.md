@@ -1,5 +1,7 @@
 # TG Translate 隐私政策
 
+[English](#english)
+
 生效日期为 2026 年 12 月 30 日，适用于 TG Translate 浏览器扩展 1.2.1 和 1.2.2。
 
 TG Translate 是独立开发的 Telegram 网页版翻译工具。扩展在浏览器里运行，直接连接你配置的模型服务。项目没有接收聊天记录或 API 密钥的自营中转服务器，不使用广告、分析 SDK 或追踪像素。
@@ -29,3 +31,35 @@ TG Translate 是独立开发的 Telegram 网页版翻译工具。扩展在浏览
 ## 联系
 
 政策更新会在此页发布。可通过 [GitHub Issues](https://github.com/akakenle/tg-translate/issues) 联系维护者。Issues 公开可见，请勿上传真实聊天、密钥、验证码或个人身份信息。
+
+## English
+
+### TG Translate privacy policy
+
+Effective December 30, 2026, for extension versions 1.2.1 and 1.2.2.
+
+TG Translate is an independent extension for Telegram Web. It connects directly to the model service you configure. The project runs no relay server for chats or API keys and uses no ads, analytics SDKs or tracking pixels in the extension.
+
+### What the extension handles locally
+
+On web.telegram.org, the extension reads loaded messages, quotes, message direction, chat type and identifiers needed to distinguish chats, topics, speakers and messages. It may identify elements on the page even when translation is disabled. It does not ask for your Telegram login credentials.
+
+The extension uses Chrome’s local storage to save connection details, API keys, custom request headers, language settings, terminology, chat preferences and background notes. The local IndexedDB translation cache uses keys containing chat and message identifiers, a hash of the source text and the target language. The extension does not sync these data through the browser. Keys have no separate layer of encryption. Protect access to your device and browser profile.
+
+### What goes to the service you choose
+
+- **Connections.** You choose an endpoint, grant site access and confirm the scope of data sharing. Listing models and testing the connection send authentication details to that endpoint. Trial translations go to each selected service. Services also receive network information such as your IP address.
+- **Incoming messages.** Automatic translation starts enabled for private chats and groups, with channels off. Requests batch messages in and near the visible area. They may include the text to translate, quoted text, previous messages (15 by default), intervening messages, speaker labels, chat type, target language, background notes, summaries, instructions and relevant terminology. Context can include your own messages. Setting previous messages to zero excludes prior, intervening and quoted messages. Background notes and instructions may still be included.
+- **Replies.** The extension submits your text with the configured context only when you press Enter in its translation box or click Translate. The translated text goes into a Telegram draft. Telegram may sync drafts across devices. Use Telegram’s send shortcut or button to send the message. Unsubmitted input stays in the current tab until it is refreshed.
+- **Automatic summaries.** By default, after every 12 new translations the same model may receive up to 40 recent messages and translations plus the previous summary. Turn this off separately, even if the previous-message count is zero.
+- **Sensitive information.** The extension skips recognized official Telegram notifications and Verification Codes chats. Other messages, bots and forwards can contain names, verification codes, financial information or other sensitive details. Translate only what you have permission to share. Check translations before sending.
+
+The extension uses these data for user-selected features. The project does not sell user data or use them for advertising, credit assessments or model training. Review your provider’s terms, privacy practices and fees. The project cannot control third-party logging or retention. Remote connections require HTTPS. Only loopback addresses can use HTTP. The extension does not follow endpoint redirects.
+
+### Retention and deletion
+
+- Adjust automatic translation for private chats, groups and channels before configuring a model. Use the two-arrow button in a chat to switch translation off. This cancels queued work for that chat. It cannot recall data already sent.
+- Settings let you clear translations, remove chat preferences and background notes, turn off automatic summaries or delete connections and keys. Revoke site access through Chrome’s extension manager. Refresh open Telegram tabs to clear temporary page state.
+- On installation, update and browser startup, cleanup removes cached entries older than 120 days and keeps at most 30,000 recent entries. Limits may be exceeded between cleanups. Settings and notes remain until changed, deleted or uninstalled. Uninstalling does not remove content held by Telegram or a model provider. Contact the relevant provider for deletion requests.
+
+Updates appear on this page. Contact the maintainer through [GitHub Issues](https://github.com/akakenle/tg-translate/issues). Issues are public. Do not include private chats, keys, verification codes or personal information.
