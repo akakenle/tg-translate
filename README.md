@@ -10,11 +10,13 @@ The extension is free and [MIT-licensed](LICENSE). Bring an Anthropic Messages-c
 
 ## Try it in one chat
 
-1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) on desktop Chrome 144+. The settings screen is in Simplified Chinese. The labels below match the controls.
-2. **Choose what to share before connecting.** Under **自动翻译** (automatic translation), uncheck **私聊** (private chats) and **群** (groups). Both are on by default. Leave channels off. Set **每次带上前面** (previous messages) to 0 and turn off **自动整理每个对话的背景** (automatic summaries) to limit context.
-3. Under **默认译成** (translate into), choose **英语** for English. Under **我看得懂，不用翻译**, uncheck any language you want translated. English and Chinese are skipped by default.
-4. In **接口** (connection), choose **服务** (provider). Check **接口地址** (base URL), **key** and **模型** (model ID). For a local example, load a model, start the LM Studio server and select **LM Studio（本机）**. If authentication is off, enter `local` in the key field. Review the data notice, consent if you agree and select **保存并测试** (save and test).
+1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) on desktop Chrome 144+. Version 1.3 and later offer **24 settings languages**. The menu at the top follows Chrome by default and falls back to English. Choose a language without changing the translation target or your saved connections. If the store still offers an older build, see the [older settings guide](https://tgtranslate.app/#settings) or [GitHub release](https://github.com/akakenle/tg-translate/releases/latest).
+2. **Choose what to share before connecting.** Under **Translate automatically**, uncheck **Private chats** and **Groups**. Both are on by default. Leave channels off. Set **Previous messages** to 0 and turn off **Summarize each chat automatically** to limit context.
+3. Under **Translate into**, choose English. Under **Skip languages I understand**, uncheck any language you want translated. English and Chinese are skipped by default.
+4. In **Connections**, choose a **Provider**. Check the **Base URL**, **API key** and **Model**. For a local example, load a model, start the LM Studio server and select **LM Studio · Local**. If authentication is off, enter `local` in the key field. Review the data notice, consent if you agree and select **Save and test**.
 5. Reload [Web K](https://web.telegram.org/k/) or [Web A](https://web.telegram.org/a/). In a test chat, click the two arrows at the top and enable **翻译这个对话**. Try a reply with an empty Telegram draft. Use **Shift + Enter** for a line break. Only use Telegram’s send shortcut when you’re ready.
+
+**International providers.** The built-in cloud providers are Anthropic, OpenRouter, AIHubMix, DeepSeek, Z.ai, Kimi and MiniMax. Local models and custom connections are also available. Previous regional connections remain at their original addresses as custom entries. Switching to a different provider requires its own credentials.
 
 **Privacy.** Your browser sends text for translation, submitted replies and selected context directly to the configured model service. By default this can include 15 previous messages and a separate summary request with up to 40 messages and translations. Telegram may sync drafts across devices. Only use chats you have permission to share. [Privacy details](PRIVACY.md#english)
 
@@ -32,6 +34,8 @@ Use Node.js 24 and npm. Run `npm ci`, `npm run typecheck`, `npm test` and `npm r
 
 [Chrome 网上应用店](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) · [官网](https://tgtranslate.app/zh-hans/) · [English](https://tgtranslate.app/) · [下载解压版](https://github.com/akakenle/tg-translate/releases/latest) · [隐私政策](PRIVACY.md) · [反馈问题](https://github.com/akakenle/tg-translate/issues)
 
+从 1.3 版开始，设置页支持 24 种界面语言。右上角可选「跟随浏览器」或指定语言，不影响翻译目标。在线服务预设只提供国际接口。旧版国内连接会保留为自定义地址，不自动迁移密钥。
+
 这是独立开源的 Chrome 扩展，与 Telegram 官方无隶属或授权关系。
 
 扩展通过 Anthropic TypeScript SDK 请求你指定的接口。服务需要支持 Messages 协议（`POST …/v1/messages`），无需在电脑上运行 Claude Code。Claude 订阅不能代替 API key。
@@ -46,7 +50,7 @@ Use Node.js 24 and npm. Run `npm ci`, `npm run typecheck`, `npm test` and `npm r
 
 1. 在 [Releases](https://github.com/akakenle/tg-translate/releases/latest) 下载以 `-unpacked.zip` 结尾的安装包，解压到固定文件夹，之后不要删。
 2. Chrome 打开 `chrome://extensions`，打开右上角的「开发者模式」（以后也要一直开着，关掉的话扩展会被停用），点「加载未打包的扩展程序」，选这个文件夹（里面能直接看到 `manifest.json`）。
-3. 设置页会自动打开。选一家服务或「自定义」，填接口地址、key、模型，阅读并确认数据发送范围，点「保存并测试」，浏览器问是否允许访问这个地址时选「允许」。看到「可以用。」和一句译文就好了。
+3. 设置页会自动打开。选一家服务或「自定义」，填接口地址、key、模型，阅读并确认数据发送范围，点「保存并测试」，浏览器问是否允许访问这个地址时选「允许」。看到「可以用」和一句译文就好了。
 4. 打开 <https://web.telegram.org/k/>（或 <https://web.telegram.org/a/>，两个版本都支持）。之前已经开着的话，刷新一次。
 
 需要 Chrome 144 或更新的版本。Edge 等同样内核的浏览器应该也能装，但没有测过。

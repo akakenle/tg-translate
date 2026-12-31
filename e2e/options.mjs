@@ -8,6 +8,7 @@ export default async function(shots) {
   const s = await launch({client: 'k', viewport: {width: 900, height: 1000}});
   try {
     const page = await s.context.newPage();
+    await (await s.worker()).evaluate(() => chrome.storage.local.set({uiLanguage: 'zh-Hans'}));
     const dialogs = [];
     let dismiss = false;
     page.on('dialog', (d) => (dialogs.push(d.message()), dismiss ? d.dismiss() : d.accept()));
@@ -20,7 +21,7 @@ export default async function(shots) {
 
     // 填表
     t.ok('第一次打开就显示添加接口的表单', await page.locator('#editor').isVisible() && !await page.locator('#trial').isVisible());
-    await page.locator('#f-preset').selectOption({label: 'Anthropic 官方'});
+    await page.locator('#f-preset').selectOption({label: 'Anthropic'});
     t.ok('选了服务会填好地址和模型', await url.inputValue() === 'https://api.anthropic.com' && await modelInput.inputValue() === 'claude-haiku-5-5');
     t.ok('写明请求发到哪里', (await urlNote.innerText()).includes('https://api.anthropic.com/v1/messages'), await urlNote.innerText());
     await url.fill('https://api.deepseek.com/v1/chat/completions');
@@ -107,9 +108,9 @@ export default async function(shots) {
     await sleep(200);
     model.headerDelay = 0;
     await first.getByRole('button', {name: '测试'}).click();
-    await t.until('再测一次，马上有结果', async() => (await result()).includes('0.0 秒') || result());
+    await t.until('再测一次，马上有结果', async() => (await result()).includes('0.0秒') || result());
     await sleep(1800);
-    t.ok('第一次的结果这时才来：不盖住新的', (await result()).includes('0.0 秒'), await result());
+    t.ok('第一次的结果这时才来：不盖住新的', (await result()).includes('0.0秒'), await result());
 
     // 编辑、切换、删除
     await page.locator('#connections li').first().getByRole('button', {name: '编辑'}).click();
@@ -131,7 +132,7 @@ export default async function(shots) {
     t.ok('还是原来那家，只是写法不同：不提醒', await keyNote.innerText() === '', await keyNote.innerText());
     await preset.selectOption({label: 'DeepSeek'});
     await key.fill('sk-deepseek');
-    await preset.selectOption({label: 'Kimi（国内）'});
+    await preset.selectOption({label: 'Kimi'});
     t.ok('刚填的、还没保存的 key，也不会跟到另一家', await key.inputValue() === '' && (await keyNote.innerText()).includes('请填这一家的 key'), [await key.inputValue(), await keyNote.innerText()]);
     await preset.selectOption({label: 'DeepSeek'});
     t.ok('选回来，刚填的还在', await key.inputValue() === 'sk-deepseek' && await keyNote.innerText() === '', [await key.inputValue(), await keyNote.innerText()]);
@@ -202,7 +203,7 @@ export default async function(shots) {
 
     // 清空
     await page.locator('#clear-cache').click();
-    await t.until('清空译文后有提示', async() => /已清空 \d+ 条译文/.test(await page.locator('#status').innerText()) || page.locator('#status').innerText());
+    await t.until('清空译文后有提示', async() => /已清空 · \d+/.test(await page.locator('#status').innerText()) || page.locator('#status').innerText());
 
     // 扩展更新后，之前打开的 Telegram 页面要刷新
     await s.configure(settingsFor(model));

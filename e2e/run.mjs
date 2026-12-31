@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {hasClient} from './lib/browser.mjs';
 
 /** 慢的排在前面。 */
-const SUITES = {'k-slow': 'k', 'k-scroll': 'k', 'k-jump': 'k', 'k-lists': 'k', 'k-errors': 'k', 'a-scroll': 'a', 'k-panel': 'k', 'k-chat': 'k', 'k-changes': 'k', 'a-chat': 'a', 'k-closed': 'k', options: 'k', jobs: null, 'k-draft': 'k', 'a-draft': 'a'};
+const SUITES = {'k-slow': 'k', 'k-scroll': 'k', 'k-jump': 'k', 'k-lists': 'k', 'k-errors': 'k', 'a-scroll': 'a', 'k-panel': 'k', 'k-chat': 'k', 'k-changes': 'k', 'a-chat': 'a', 'k-closed': 'k', options: 'k', locale: null, jobs: null, 'k-draft': 'k', 'a-draft': 'a'};
 const shots = process.env.SHOTS ?? fileURLToPath(new URL('./shots', import.meta.url));
 mkdirSync(shots, {recursive: true});
 

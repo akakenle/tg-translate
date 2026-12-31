@@ -3,27 +3,30 @@ import {h} from '../shared/h';
 import {baseLang, LANGUAGES} from '../shared/languages';
 import {call, RpcError, type TrialResult} from '../shared/rpc';
 import {
-  cleanSettings, clearChatPrefs, connectionLabel, loadSettings, newConnection, parseJsonObject, saveSettings, SETTINGS_KEY
+  cleanSettings, clearChatPrefs, loadSettings, newConnection, parseJsonObject, saveSettings, SETTINGS_KEY
 } from '../shared/settings';
 import type {ApiErrorInfo, AuthMode, ChatKind, Connection, Settings, ThinkingMode, TranscriptLine} from '../shared/types';
 import {normalizeBaseUrl} from '../shared/url';
 import {PRESETS} from './presets';
+import {languageName, locales, localize, resolveLocale, rtl, t, UI_KEY, type Message} from './i18n';
 
 const TELEGRAM = 'https://web.telegram.org/*';
 const CUSTOM = '__custom';
 const SAMPLE = '오늘 7시쯤 도착할 것 같아요 ㅎㅎ';
 const TRIAL_EXAMPLE = [
   '샘플 받으셨어요?',
-  '我：Not yet, the tracking says it is still in customs',
+  'Me: Not yet, the tracking says it is still in customs',
   '아 그렇구나ㅠㅠ 통관이 좀 늦어지나 봐요. 내일까지 안 오면 제가 확인해 볼게요!',
   '了解です！じゃあ金曜までに届かなければ連絡しますね',
-  '我：Thanks! By the way, is the price still the same?',
+  'Me: Thanks! By the way, is the price still the same?',
   '네 개당 3만 5천원 그대로예요. 100개 이상이면 5% 빼드릴게요 ㅎㅎ'
 ].join('\n');
 
 const $ = <T extends HTMLElement = HTMLInputElement>(id: string): T => document.getElementById(id) as T;
 
 let settings: Settings;
+const connectionLabel = (c: Connection) => c.name.trim() || c.model.trim() || t('unnamed');
+const localized = (key: Message) => h('span', {'data-msg': key}, t(key));
 
 /* ---------- 保存 ---------- */
 
@@ -56,9 +59,9 @@ function update(change: Change): Promise<void> {
     const latest = await loadSettings();
     change(latest);
     await saveSettings(cleanSettings(latest));
-    status('已保存');
+    status(t('saved'));
   }).catch((err: unknown) => {
-    status(`没有存上：${err instanceof Error ? err.message : String(err)}`);
+    status(`${t('saveFailed')} · ${err instanceof Error ? err.message : String(err)}`);
   }).then(async() => {
     pending.delete(change);
     adopt(await loadSettings());
@@ -68,7 +71,7 @@ function update(change: Change): Promise<void> {
 
 /* ---------- 接口列表 ---------- */
 
-type Outcome = {text: string} | {error: ApiErrorInfo} | {running: true};
+type Outcome = {text: string, ms: number} | {error: ApiErrorInfo} | {running: true};
 const outcomes = new Map<string, Outcome>();
 
 const originOf = (conn: Connection): string | null => {
@@ -101,15 +104,15 @@ function connectionRow(conn: Connection, origin: string | null, allowed: boolean
           h('b', {title: label}, label),
           h('small', {title: conn.baseUrl}, `${conn.model} · ${conn.baseUrl.replace(/^https?:\/\//, '')}`))),
       h('div', {class: 'buttons'},
-        h('button', {type: 'button', onclick: () => void test(conn)}, '测试'),
-        h('button', {type: 'button', onclick: () => openEditor(conn)}, '编辑'),
-        h('button', {type: 'button', onclick: () => void remove(conn)}, '删除'))));
+        h('button', {type: 'button', onclick: () => void test(conn)}, t('test')),
+        h('button', {type: 'button', onclick: () => openEditor(conn)}, t('edit')),
+        h('button', {type: 'button', onclick: () => void remove(conn)}, t('remove')))));
 
   if(!allowed && origin) {
-    row.append(h('div', {class: 'error'}, '浏览器还没有允许扩展访问这个地址。 ',
+    row.append(h('div', {class: 'error'}, t('permission') + ' ',
       h('button', {type: 'button', class: 'link', onclick: () => {
         void chrome.permissions.request({origins: [origin]});
-      }}, '允许访问')));
+      }}, t('allow'))));
   }
   const outcome = outcomes.get(conn.id);
   if(outcome) row.append(outcomeView(outcome));
@@ -117,19 +120,20 @@ function connectionRow(conn: Connection, origin: string | null, allowed: boolean
 }
 
 function outcomeView(outcome: Outcome): HTMLElement {
-  if('running' in outcome) return h('div', {class: 'result hint', role: 'status'}, '正在测试…');
+  if('running' in outcome) return h('div', {class: 'result hint', role: 'status'}, t('testing'));
   if('error' in outcome) return errorView(outcome.error);
-  return h('div', {class: 'result', role: 'status'}, h('span', {class: 'ok'}, '可以用。'), outcome.text);
+  return h('div', {class: 'result', role: 'status'}, h('span', {class: 'ok'}, t('success')), ' · ', seconds(outcome.ms), ' · ', outcome.text);
 }
 
-function errorView({message, detail}: ApiErrorInfo): HTMLElement {
-  return h('div', {class: 'error', role: 'alert'}, message, ...(detail ? [h('small', {}, detail)] : []));
+function errorView({kind, detail}: ApiErrorInfo): HTMLElement {
+  return h('div', {class: 'error', role: 'alert'}, localized(kind), ...(detail ? [h('small', {}, detail)] : []));
 }
 
 const errorOf = (err: unknown): ApiErrorInfo =>
-  err instanceof RpcError ? err.info : {kind: 'internal', message: '扩展内部出错', detail: String(err)};
+  err instanceof RpcError ? err.info : {kind: 'internal', message: t('internal'), detail: String(err)};
 
-const seconds = (ms: number): string => `${(ms / 1000).toFixed(1)} 秒`;
+const seconds = (ms: number): string => new Intl.NumberFormat(document.documentElement.lang,
+  {style: 'unit', unit: 'second', minimumFractionDigits: 1, maximumFractionDigits: 1}).format(ms / 1000);
 
 async function test(conn: Connection): Promise<void> {
   const running: Outcome = {running: true};
@@ -139,7 +143,7 @@ async function test(conn: Connection): Promise<void> {
   try {
     const lines: TranscriptLine[] = [{who: 'them', text: SAMPLE, key: '1'}];
     const {texts, ms, error} = await call('trial', {conn, target: settings.targetLang, lines, fresh: true});
-    outcome = error ? {error} : {text: `${seconds(ms)}：${SAMPLE} → ${texts[0]}`};
+    outcome = error ? {error} : {ms, text: `${SAMPLE} → ${texts[0]}`};
   } catch(err) {
     outcome = {error: errorOf(err)};
   }
@@ -158,7 +162,7 @@ async function release(conn: Connection | undefined): Promise<void> {
 }
 
 async function remove(conn: Connection): Promise<void> {
-  if(!confirm(`删除「${connectionLabel(conn)}」？填好的 key 也会一起删掉。`)) return;
+  if(!confirm(`${t('deleteConfirm')}\n${connectionLabel(conn)}`)) return;
   await update((s) => (s.connections = s.connections.filter((c) => c.id !== conn.id)));
   outcomes.delete(conn.id);
   await release(conn);
@@ -171,16 +175,29 @@ async function remove(conn: Connection): Promise<void> {
 let editing: Connection | null = null;
 /** 自定义请求头和请求体也可能含有凭据。每个地址单独记，直到编辑结束。 */
 const fields = [
-  {id: 'f-key', name: 'key', values: new Map<string, string>()},
-  {id: 'f-headers', name: '附加请求头', values: new Map<string, string>()},
-  {id: 'f-body', name: '附加请求体', values: new Map<string, string>()}
+  {id: 'f-key', name: 'apiKey', values: new Map<string, string>()},
+  {id: 'f-headers', name: 'headers', values: new Map<string, string>()},
+  {id: 'f-body', name: 'body', values: new Map<string, string>()}
 ] as const;
+
+function editorTitle(): void {
+  $('editor-title').textContent = editing && settings.connections.some(c => c.id === editing?.id)
+    ? t('edit') + ' · ' + connectionLabel(editing) : t('add');
+}
+
+function presetHint(): void {
+  const note = PRESETS[Number($('f-preset').value)]?.note;
+  const target = $('f-model-note');
+  target.replaceChildren();
+  if(note === 'ollama') target.append(t(note) + ' ', h('code', {dir: 'ltr'}, 'OLLAMA_ORIGINS=chrome-extension://*'), '. ', t('lmStudio'));
+  else if(note) target.textContent = t(note);
+}
 
 function openEditor(conn: Connection | null): void {
   editing = conn ?? newConnection();
   $('f-consent').checked = false;
   const known = PRESETS.findIndex((p) => p.baseUrl === editing!.baseUrl);
-  $('editor-title').textContent = conn ? `编辑「${connectionLabel(conn)}」` : '添加接口';
+  editorTitle();
   $<HTMLSelectElement>('f-preset').value = String(known);
   $('f-url').value = editing.baseUrl;
   $('f-key').value = editing.apiKey;
@@ -197,8 +214,8 @@ function openEditor(conn: Connection | null): void {
   }
   $<HTMLDetailsElement>('f-more').open = editing.authMode !== 'auto' || editing.thinking !== 'auto' || !!editing.extraBody || !!editing.extraHeaders;
   suggestModels(PRESETS[known]?.models ?? []);
-  $('f-model-note').textContent = PRESETS[known]?.note ?? '';
-  formError('');
+  presetHint();
+  formError();
   describeUrl();
   describeKey();
   $('cancel').hidden = !settings.connections.length;
@@ -231,7 +248,7 @@ function choosePreset(): void {
   const model = $('f-model');
   if(!model.value.trim() || before.includes(model.value)) model.value = preset?.models[0] ?? '';
   suggestModels(preset?.models ?? []);
-  $('f-model-note').textContent = preset?.note ?? '';
+  presetHint();
   urlChanged(true);
 }
 
@@ -261,8 +278,8 @@ function urlChanged(chosen: boolean): void {
 
 function describeKey(): void {
   const {value} = $('f-key'), now = typedOrigin(), note = $('f-key-note');
-  note.textContent = now && isOthers(fields[0], now) ? '这还是原来那家的 key。换了服务的话，要填这一家的' :
-    !value.trim() && [...fields[0].values].some(([origin, key]) => key && origin !== now) ? '换了服务，请填这一家的 key' : '';
+  note.textContent = now && isOthers(fields[0], now) ? t('keyOld') :
+    !value.trim() && [...fields[0].values].some(([origin, key]) => key && origin !== now) ? t('keyNew') : '';
   note.classList.toggle('warn', !!note.textContent);
 }
 
@@ -271,31 +288,36 @@ function describeUrl(): void {
   const note = $('f-url-note');
   const value = $('f-url').value;
   note.classList.remove('warn');
-  if(!value.trim()) return note.replaceChildren('官方或中转服务的地址，结尾有没有 /v1 都可以');
+  if(!value.trim()) return note.replaceChildren(t('urlHelp'));
   const url = normalizeBaseUrl(value);
-  note.replaceChildren(url.ok ? `请求会发到 ${url.endpoint}` : url.error);
+  if(url.ok) note.replaceChildren(t('sendTo') + ' · ', h('bdi', {dir: 'ltr'}, url.endpoint));
+  else note.textContent = t(url.reason);
   note.classList.toggle('warn', !url.ok);
-  if(url.suggestion) {
+  if(url.suggestion && PRESETS.some(p => p.baseUrl === url.suggestion)) {
     const {suggestion} = url;
-    note.append('。这家的 Messages 地址应该是 ', h('button', {type: 'button', class: 'link', onclick: () => {
+    note.append(' · ' + t('suggestion') + ' ', h('button', {type: 'button', dir: 'ltr', class: 'link', onclick: () => {
       $('f-url').value = suggestion;
       $('f-url').dispatchEvent(new Event('input'));
     }}, suggestion));
   }
 }
 
-function formError(text: string): void {
-  $('f-error').textContent = text;
-  $('f-error').hidden = !text;
+let validation: {key?: Message, field?: Message} = {};
+function formError(key?: Message, field?: Message): void {
+  validation = {key, field};
+  $('f-error').textContent = key ? (field ? t(field) + ' · ' : '') + t(key) : '';
+  $('f-error').hidden = !key;
 }
 
-function checkJson(id: string, name: string): string | null {
+function checkJson(id: string, field: Message): boolean {
   try {
     parseJsonObject($(id).value);
-    return null;
-  } catch(err) {
+    return true;
+  } catch {
     $<HTMLDetailsElement>('f-more').open = true;
-    return `${name}不是有效的 JSON：${err instanceof Error ? err.message : String(err)}`;
+    formError('invalidJson', field);
+    $(id).focus();
+    return false;
   }
 }
 
@@ -304,20 +326,18 @@ function readForm(needModel: boolean): {conn: Connection, origin: string} | null
   const url = normalizeBaseUrl($('f-url').value);
   const key = $('f-key').value.trim().replace(/^["']|["']$/g, '');
   const model = $('f-model').value.trim();
-  const problem = !url.ok ? url.error :
-    !key ? '请填写 key。本机服务不需要的话，随便填几个字母' :
-      /[^\x21-\x7e]/.test(key) ? 'key 里有空格或中文字符，请重新复制一遍' :
-        needModel && !model ? '请填写模型名' :
-          checkJson('f-body', '附加请求体') ?? checkJson('f-headers', '附加请求头');
-  formError(problem ?? '');
-  if(problem || !url.ok) return null;
+  const problem = !url.ok ? url.reason :
+    !key ? 'keyMissing' : /[^\x21-\x7e]/.test(key) ? 'keyInvalid' :
+      needModel && !model ? 'modelMissing' : undefined;
+  formError(problem);
+  if(problem || !url.ok || !checkJson('f-body', 'body') || !checkJson('f-headers', 'headers')) return null;
   if(needModel && !$('f-consent').checked) {
-    formError('保存前请阅读并确认聊天数据的发送范围');
+    formError('review');
     $('f-consent').focus();
     return null;
   }
-  const now = typedOrigin(), old = fields.filter((f) => isOthers(f, now)).map((f) => f.name);
-  if(old.length && !confirm(`接口地址已变更。要把原来的${old.join('、')}发给 ${now} 吗？`)) return null;
+  const now = typedOrigin(), old = fields.filter((f) => isOthers(f, now)).map((f) => t(f.name));
+  if(old.length && !confirm(`${t('reuse')}\n${old.join(', ')}\n${now}`)) return null;
   for(const {id, values} of fields) values.set(now, $(id).value);
   describeKey();
   return {
@@ -336,13 +356,11 @@ function readForm(needModel: boolean): {conn: Connection, origin: string} | null
   };
 }
 
-const DENIED = '没有允许访问这个地址，扩展就没法向它发请求。请再点一次，并在浏览器的提示里选「允许」';
-
 async function save(conn: Connection, granted: Promise<boolean>): Promise<void> {
   try {
-    if(!await granted) return formError(DENIED);
-  } catch(err) {
-    return formError(`浏览器不接受这个地址：${err instanceof Error ? err.message : String(err)}`);
+    if(!await granted) return formError('permission');
+  } catch {
+    return formError('permission');
   }
   const before = settings.connections.find((c) => c.id === conn.id);
   await update((s) => {
@@ -363,18 +381,19 @@ async function save(conn: Connection, granted: Promise<boolean>): Promise<void> 
 async function readModels(conn: Connection, granted: Promise<boolean>): Promise<void> {
   const note = $('f-model-note');
   const button = $<HTMLButtonElement>('f-models');
-  if(!await granted.catch(() => false)) return formError(DENIED);
+  if(!await granted.catch(() => false)) return formError('permission');
   button.disabled = true;
-  note.textContent = '正在读取…';
+  note.replaceChildren(localized('loading'));
   try {
     const ids = await call('models', {conn});
     suggestModels(ids);
-    note.textContent = ids.length ? `读到 ${ids.length} 个模型。清空输入框再点它，会全部列出来；也可以直接输入几个字筛选` : '这个接口没有返回模型列表，请按服务商文档填写';
+    if(ids.length) note.replaceChildren(localized('loaded'), ' · ' + ids.length);
+    else note.replaceChildren(localized('noList'));
     // 浏览器只列出包含框里文字的，所以全选上：按一下退格就清空，直接打字就是筛选。等的时候已经在打字了就不动
     if(ids.length && document.activeElement !== $('f-model')) $('f-model').select();
   } catch(err) {
-    const {message, detail} = errorOf(err);
-    note.textContent = `没有读到模型列表，可以直接填写模型名（${detail ?? message}）`;
+    const {kind, detail} = errorOf(err);
+    note.replaceChildren(localized('noList'), ' ', localized(kind), detail ? ' · ' + detail : '');
   } finally {
     button.disabled = false;
   }
@@ -398,16 +417,16 @@ function renderTrialChoices(): void {
 
 async function runTrial(): Promise<void> {
   const lines = $('trial-text').value.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 40).map((line, i): TranscriptLine => {
-    const mine = /^我\s*[：:]\s*/.exec(line);
+    const mine = /^(?:我|[Mm][Ee])\s*[：:]\s*/.exec(line);
     return mine ? {who: 'me', text: line.slice(mine[0].length)} : {who: 'them', text: line, key: String(i)};
   });
   const wanted = lines.filter((l) => l.key !== undefined);
   const chosen = settings.connections.filter((c) => !unchecked.has(c.id));
-  if(!wanted.length || !chosen.length) return status(chosen.length ? '请先写几行对方的消息' : '请勾选至少一个接口');
+  if(!wanted.length || !chosen.length) return status(chosen.length ? t('noLines') : t('noSelection'));
 
   const button = $<HTMLButtonElement>('trial-run');
   button.disabled = true;
-  const cards = chosen.map((conn) => h('div', {class: 'card'}, h('h3', {}, connectionLabel(conn)), h('small', {role: 'status'}, '正在翻译…')));
+  const cards = chosen.map((conn) => h('div', {class: 'card'}, h('h3', {}, connectionLabel(conn)), h('small', {role: 'status'}, localized('translating'))));
   $('trial-results').replaceChildren(...cards);
   await Promise.all(chosen.map(async(conn, i) => {
     let result: TrialResult;
@@ -423,10 +442,10 @@ async function runTrial(): Promise<void> {
 
 function trialView(lines: readonly TranscriptLine[], {texts, ms, inputTokens, outputTokens, error}: TrialResult): HTMLElement[] {
   const out: HTMLElement[] = [];
-  if(ms) out.push(h('small', {}, `${seconds(ms)} · 输入 ${inputTokens}、输出 ${outputTokens} tokens`));
+  if(ms) out.push(h('small', {}, `${seconds(ms)} · `, localized('tokens'), ` · ${inputTokens} / ${outputTokens}`));
   if(error) out.push(errorView(error));
   if(texts.some(Boolean)) {
-    out.push(h('dl', {}, ...lines.flatMap((line, i) => [h('dt', {}, line.text), h('dd', {dir: 'auto'}, texts[i] || '（没有译文）')])));
+    out.push(h('dl', {}, ...lines.flatMap((line, i) => [h('dt', {}, line.text), h('dd', {dir: 'auto'}, texts[i] || localized('empty'))])));
   }
   return out;
 }
@@ -434,7 +453,7 @@ function trialView(lines: readonly TranscriptLine[], {texts, ms, inputTokens, ou
 /* ---------- 通用设置 ---------- */
 
 /** 简体、繁体都是「中文」，这里按大类列。 */
-const READABLE = [...new Map(LANGUAGES.map((l) => [baseLang(l.code), baseLang(l.code) === 'zh' ? '中文' : l.label]))];
+const READABLE = [...new Set(LANGUAGES.map(l => baseLang(l.code)))];
 
 function renderGeneral(): void {
   const active = document.activeElement;
@@ -463,7 +482,7 @@ function renderGeneral(): void {
 function bindGeneral(): void {
   const select = $<HTMLSelectElement>('target');
   const custom = $('target-custom');
-  select.append(...LANGUAGES.map((l) => new Option(l.label, l.code)), new Option('其他…', CUSTOM));
+
   select.addEventListener('change', () => {
     custom.hidden = select.value !== CUSTOM;
     if(select.value === CUSTOM) custom.focus();
@@ -477,7 +496,7 @@ function bindGeneral(): void {
     if(lang) void update((s) => (s.targetLang = lang));
   });
 
-  $('read-langs').append(...READABLE.map(([code, label]) => h('label', {}, h('input', {type: 'checkbox', value: code}), label)));
+
   $('read-langs').addEventListener('change', () => {
     const checked = [...document.querySelectorAll<HTMLInputElement>('#read-langs input:checked')].map((box) => box.value);
     void update((s) => (s.readLangs = checked));
@@ -528,13 +547,60 @@ async function checkTabs(): Promise<void> {
 
 /* ---------- 启动 ---------- */
 
+// Relabel controls in place. Never reset the connection editor or move keys on a language change.
+function applyLanguage(choice: unknown): void {
+  const tag = resolveLocale(choice, chrome.i18n.getUILanguage());
+  localize(tag);
+  const picker = $<HTMLSelectElement>('ui-language');
+  picker.options[0]!.text = t('automatic');
+  picker.value = typeof choice === 'string' && locales.includes(choice) ? choice : '';
+  picker.dir = rtl(tag) ? 'rtl' : 'ltr';
+  $<HTMLAnchorElement>('privacy').href = 'https://github.com/akakenle/tg-translate/blob/main/PRIVACY.md' +
+    (tag.startsWith('zh') ? '' : '#english');
+  $<HTMLSelectElement>('f-auth').options[0]!.text = t('authAuto') + ' (Bearer → x-api-key)';
+  const preset = $<HTMLSelectElement>('f-preset');
+  preset.options[0]!.text = t('custom');
+  PRESETS.forEach((p, i) => {
+    preset.options[i + 1]!.text = p.label + (p.baseUrl.startsWith('http://localhost:') ? ' · ' + t('local') : '');
+  });
+  for(const opt of $<HTMLSelectElement>('target').options) {
+    opt.text = opt.value === CUSTOM ? t('other') : languageName(opt.value);
+  }
+  for(const box of document.querySelectorAll<HTMLInputElement>('#read-langs input')) {
+    box.nextElementSibling!.textContent = languageName(box.value);
+  }
+  if(editing) {
+    editorTitle();
+    describeUrl();
+    describeKey();
+    formError(validation.key, validation.field);
+    if(!$('f-model-note').querySelector('[data-msg]')) presetHint();
+  }
+  $('status').textContent = '';
+}
+
 async function start(): Promise<void> {
   settings = await loadSettings();
-  $('f-preset').append(new Option('自定义', '-1'), ...PRESETS.map((p, i) => new Option(p.label, String(i))));
+  const {uiLanguage} = await chrome.storage.local.get(UI_KEY);
+  const picker = $<HTMLSelectElement>('ui-language');
+  picker.append(new Option('', ''), ...locales.map(code => {
+    const option = new Option(new Intl.DisplayNames([code], {type: 'language'}).of(code), code);
+    option.lang = code;
+    option.dir = 'auto';
+    return option;
+  }));
+  $('f-preset').append(new Option('', '-1'), ...PRESETS.map((p, i) => new Option(p.label, String(i))));
+  $('target').append(...LANGUAGES.map(l => new Option('', l.code)), new Option('', CUSTOM));
+  $('read-langs').append(...READABLE.map(code => h('label', {}, h('input', {type: 'checkbox', value: code}), h('span', {}))));
+  applyLanguage(uiLanguage);
+  picker.addEventListener('change', () => {
+    void chrome.storage.local.set({[UI_KEY]: picker.value}).catch(() => status(t('saveFailed')));
+  });
   $('trial-text').value = TRIAL_EXAMPLE;
   bindGeneral();
   renderGeneral();
   await renderConnections();
+  document.querySelector('main')!.hidden = false;
   if(!settings.connections.length) openEditor(null);
 
   $('add').addEventListener('click', () => openEditor(null));
@@ -552,6 +618,7 @@ async function start(): Promise<void> {
     urlChanged(false);
     const url = normalizeBaseUrl($('f-url').value);
     $('f-preset').value = String(url.ok ? PRESETS.findIndex((p) => p.baseUrl === url.baseUrl) : -1);
+    presetHint();
   });
   $<HTMLFormElement>('editor').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -565,13 +632,13 @@ async function start(): Promise<void> {
   $('trial-run').addEventListener('click', () => void runTrial());
 
   $('clear-cache').addEventListener('click', () => {
-    if(confirm('清空已保存的译文？再次看到这些消息时会重新请求接口。')) {
-      void call('clearCache', null).then((n) => status(`已清空 ${n} 条译文`), (err) => status(errorOf(err).message));
+    if(confirm(t('confirmCache'))) {
+      void call('clearCache', null).then((n) => status(t('cleared') + ' · ' + n), (err) => status(t(errorOf(err).kind)));
     }
   });
   $('clear-chats').addEventListener('click', () => {
-    if(confirm('清空所有对话的开关、目标语言、背景说明和自动整理的背景？')) {
-      void clearChatPrefs().then((n) => status(`已清空 ${n} 个对话的设置`));
+    if(confirm(t('confirmChats'))) {
+      void clearChatPrefs().then((n) => status(t('cleared') + ' · ' + n));
     }
   });
 
@@ -582,9 +649,12 @@ async function start(): Promise<void> {
   void checkTabs();
 
   chrome.storage.onChanged.addListener((changes, area) => {
-    if(area !== 'local' || !changes[SETTINGS_KEY]) return;
-    adopt(cleanSettings(changes[SETTINGS_KEY].newValue));
-    renderGeneral();
+    if(area !== 'local' || (!changes[UI_KEY] && !changes[SETTINGS_KEY])) return;
+    if(changes[UI_KEY]) applyLanguage(changes[UI_KEY].newValue);
+    if(changes[SETTINGS_KEY]) {
+      adopt(cleanSettings(changes[SETTINGS_KEY].newValue));
+      renderGeneral();
+    }
     void renderConnections();
   });
   chrome.permissions.onAdded.addListener(() => void renderConnections());

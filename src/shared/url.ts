@@ -2,7 +2,7 @@
 
 export type UrlResult =
   | {ok: true, baseUrl: string, endpoint: string, origin: string, suggestion?: string}
-  | {ok: false, error: string, suggestion?: string};
+  | {ok: false, reason: 'emptyUrl' | 'invalidUrl' | 'protocol' | 'insecure' | 'credentials' | 'openai', error: string, suggestion?: string};
 
 /** 本机和局域网服务使用更长的响应超时。 */
 export function isLocalHost(hostname: string): boolean {
@@ -30,7 +30,7 @@ const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 export function normalizeBaseUrl(input: string): UrlResult {
   let text = input.trim().replace(/^["'“”‘’`]+|["'“”‘’`]+$/g, '').trim();
-  if(!text) return {ok: false, error: '请填写接口地址'};
+  if(!text) return {ok: false, reason: 'emptyUrl', error: '请填写接口地址'};
 
   if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) {
     const host = text.startsWith('[::1]') ? '[::1]' : text.split(/[/:?#]/)[0]!.toLowerCase();
@@ -41,14 +41,14 @@ export function normalizeBaseUrl(input: string): UrlResult {
   try {
     url = new URL(text);
   } catch{
-    return {ok: false, error: '地址格式不对，应类似 https://api.example.com'};
+    return {ok: false, reason: 'invalidUrl', error: '地址格式不对，应类似 https://api.example.com'};
   }
 
-  if(url.protocol !== 'https:' && url.protocol !== 'http:') return {ok: false, error: '只支持 https 或 http 地址'};
+  if(url.protocol !== 'https:' && url.protocol !== 'http:') return {ok: false, reason: 'protocol', error: '只支持 https 或 http 地址'};
   if(url.protocol === 'http:' && !LOOPBACK.has(url.hostname)) {
-    return {ok: false, error: 'HTTP 没有加密。远程和局域网接口请使用 HTTPS，只有本机回环地址可使用 HTTP。'};
+    return {ok: false, reason: 'insecure', error: 'HTTP 没有加密。远程和局域网接口请使用 HTTPS，只有本机回环地址可使用 HTTP。'};
   }
-  if(url.username || url.password) return {ok: false, error: '地址里不要带用户名或密码，key 请填在下面'};
+  if(url.username || url.password) return {ok: false, reason: 'credentials', error: '地址里不要带用户名或密码，key 请填在下面'};
 
   const openAi = /\/chat\/completions\/*$/.test(url.pathname);
   const path = url.pathname
@@ -59,7 +59,7 @@ export function normalizeBaseUrl(input: string): UrlResult {
   const right = MESSAGES_PATHS.find(([host, wrong]) => host.test(url.hostname) && wrong.test(path))?.[2];
   const suggestion = right && {suggestion: url.origin + right};
   if(openAi) {
-    return {ok: false, error: '这是 OpenAI 格式的地址，请填这家服务的 Messages（Anthropic 兼容）地址', ...suggestion};
+    return {ok: false, reason: 'openai', error: '这是 OpenAI 格式的地址，请填这家服务的 Messages（Anthropic 兼容）地址', ...suggestion};
   }
 
   const baseUrl = url.origin + path;

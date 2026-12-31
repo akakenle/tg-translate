@@ -1,42 +1,90 @@
 {
   "en": {
-    "title": "English guide to the Chinese settings",
+    "title": "Setup guide for older versions with Chinese settings",
     "video": "Watch a sample reply · 15 s",
     "rows": [
-      ["Start with one chat", "Before saving your connection, turn off 私聊 (private chats) and 群 (groups) under 自动翻译. Both are on by default. Leave channels off. Set 每次带上前面 to 0 and uncheck 自动整理每个对话的背景 to exclude previous messages and stop automatic summaries."],
-      ["Read in English", "Choose 英语 (English) under 默认译成. Under 我看得懂，不用翻译, uncheck any language you want translated. The extension skips English and Chinese by default."],
-      ["Use your own model", "Under 接口, choose 服务 (provider) and enter 接口地址 (base URL), key and 模型 (model ID). For local use, start a compatible model in LM Studio, enable its local server and select LM Studio（本机）. If authentication is off, enter local in the key field."],
-      ["Check your first draft", "Your model receives text for translation and selected context. Review the notice, consent if you agree and click 保存并测试 (save and test). Reload Telegram Web, open a test chat and enable 翻译这个对话 via the two arrows. Press Enter in the upper box to translate. Review the draft before sending."]
+      [
+        "Start with one chat",
+        "Before saving your connection, turn off 私聊 (private chats) and 群 (groups) under 自动翻译. Both are on by default. Leave channels off. Set 每次带上前面 to 0 and uncheck 自动整理每个对话的背景 to exclude previous messages and stop automatic summaries."
+      ],
+      [
+        "Read in English",
+        "Choose 英语 (English) under 默认译成. Under 我看得懂，不用翻译, uncheck any language you want translated. The extension skips English and Chinese by default."
+      ],
+      [
+        "Use your own model",
+        "Under 接口, choose 服务 (provider) and enter 接口地址 (base URL), key and 模型 (model ID). For local use, start a compatible model in LM Studio, enable its local server and select LM Studio（本机）. If authentication is off, enter local in the key field."
+      ],
+      [
+        "Check your first draft",
+        "Your model receives text for translation and selected context. Review the notice, consent if you agree and click 保存并测试 (save and test). Reload Telegram Web, open a test chat and enable 翻译这个对话 via the two arrows. Press Enter in the upper box to translate. Review the draft before sending."
+      ]
     ]
   },
   "es": {
-    "title": "Guía en español para los ajustes en chino",
+    "title": "Guía para versiones anteriores con ajustes en chino",
     "video": "Ver una respuesta de ejemplo · 15 s",
     "rows": [
-      ["Empieza con un solo chat", "Antes de guardar la conexión, desmarca 私聊 (chats privados) y 群 (grupos) en 自动翻译. Ambos están activados por defecto. Deja los canales desactivados. Para excluir los mensajes anteriores y desactivar los resúmenes, pon 每次带上前面 en 0 y desmarca 自动整理每个对话的背景."],
-      ["Lee en español", "En 默认译成 elige 西班牙语 (español). En 我看得懂，不用翻译 desmarca los idiomas que quieras traducir. Para traducir del inglés, desmarca 英语. De forma predeterminada se omiten el inglés y el chino."],
-      ["Conecta tu modelo", "En 接口 elige 服务 (proveedor) e indica 接口地址 (URL base), key (clave) y 模型 (modelo). Para usar un modelo local compatible, cárgalo en LM Studio, inicia el servidor local y elige LM Studio（本机）. Si no usas autenticación, escribe local en el campo de la clave."],
-      ["Revisa tu primer borrador", "El modelo recibe el texto y el contexto seleccionado. Lee el aviso y, si estás de acuerdo, marca la casilla y pulsa 保存并测试 (guardar y probar). Recarga Telegram Web, abre un chat de prueba y activa 翻译这个对话 con el botón de las dos flechas. Pulsa Enter en el cuadro superior y revisa el borrador antes de enviarlo."]
+      [
+        "Empieza con un solo chat",
+        "Antes de guardar la conexión, desmarca 私聊 (chats privados) y 群 (grupos) en 自动翻译. Ambos están activados por defecto. Deja los canales desactivados. Para excluir los mensajes anteriores y desactivar los resúmenes, pon 每次带上前面 en 0 y desmarca 自动整理每个对话的背景."
+      ],
+      [
+        "Lee en español",
+        "En 默认译成 elige 西班牙语 (español). En 我看得懂，不用翻译 desmarca los idiomas que quieras traducir. Para traducir del inglés, desmarca 英语. De forma predeterminada se omiten el inglés y el chino."
+      ],
+      [
+        "Conecta tu modelo",
+        "En 接口 elige 服务 (proveedor) e indica 接口地址 (URL base), key (clave) y 模型 (modelo). Para usar un modelo local compatible, cárgalo en LM Studio, inicia el servidor local y elige LM Studio（本机）. Si no usas autenticación, escribe local en el campo de la clave."
+      ],
+      [
+        "Revisa tu primer borrador",
+        "El modelo recibe el texto y el contexto seleccionado. Lee el aviso y, si estás de acuerdo, marca la casilla y pulsa 保存并测试 (guardar y probar). Recarga Telegram Web, abre un chat de prueba y activa 翻译这个对话 con el botón de las dos flechas. Pulsa Enter en el cuadro superior y revisa el borrador antes de enviarlo."
+      ]
     ]
   },
   "pt": {
-    "title": "Guia em português para as configurações em chinês",
+    "title": "Guia para versões anteriores com configurações em chinês",
     "video": "Ver uma resposta de exemplo · 15 s",
     "rows": [
-      ["Comece com uma conversa", "Antes de salvar a conexão, desmarque 私聊 (conversas privadas) e 群 (grupos) em 自动翻译. Ambos vêm ativados. Deixe os canais desativados. Para excluir mensagens anteriores e desativar os resumos, defina 每次带上前面 como 0 e desmarque 自动整理每个对话的背景."],
-      ["Leia em português", "Em 默认译成, escolha 葡萄牙语 (português). Em 我看得懂，不用翻译, desmarque os idiomas que quer traduzir. Para traduzir do inglês, desmarque 英语. Por padrão, a extensão ignora inglês e chinês."],
-      ["Conecte seu modelo", "Em 接口, selecione 服务 (provedor) e preencha 接口地址 (URL base), key (chave) e 模型 (modelo). Para usar um modelo local compatível, carregue-o no LM Studio, inicie o servidor local e escolha LM Studio（本机）. Sem autenticação, digite local no campo da chave."],
-      ["Confira o primeiro rascunho", "O modelo recebe o texto e o contexto selecionado. Leia o aviso e, se concordar, marque a caixa e clique em 保存并测试 (salvar e testar). Recarregue o Telegram Web, abra uma conversa de teste e ative 翻译这个对话 pelo botão com duas setas. Pressione Enter no campo superior e confira o rascunho antes de enviar."]
+      [
+        "Comece com uma conversa",
+        "Antes de salvar a conexão, desmarque 私聊 (conversas privadas) e 群 (grupos) em 自动翻译. Ambos vêm ativados. Deixe os canais desativados. Para excluir mensagens anteriores e desativar os resumos, defina 每次带上前面 como 0 e desmarque 自动整理每个对话的背景."
+      ],
+      [
+        "Leia em português",
+        "Em 默认译成, escolha 葡萄牙语 (português). Em 我看得懂，不用翻译, desmarque os idiomas que quer traduzir. Para traduzir do inglês, desmarque 英语. Por padrão, a extensão ignora inglês e chinês."
+      ],
+      [
+        "Conecte seu modelo",
+        "Em 接口, selecione 服务 (provedor) e preencha 接口地址 (URL base), key (chave) e 模型 (modelo). Para usar um modelo local compatível, carregue-o no LM Studio, inicie o servidor local e escolha LM Studio（本机）. Sem autenticação, digite local no campo da chave."
+      ],
+      [
+        "Confira o primeiro rascunho",
+        "O modelo recebe o texto e o contexto selecionado. Leia o aviso e, se concordar, marque a caixa e clique em 保存并测试 (salvar e testar). Recarregue o Telegram Web, abra uma conversa de teste e ative 翻译这个对话 pelo botão com duas setas. Pressione Enter no campo superior e confira o rascunho antes de enviar."
+      ]
     ]
   },
   "ru": {
-    "title": "Как разобраться в настройках на китайском",
+    "title": "Инструкция для старых версий с настройками на китайском",
     "video": "Пример перевода ответа · 15 с",
     "rows": [
-      ["Начните с одного чата", "До сохранения подключения в разделе 自动翻译 снимите флажки 私聊 (личные чаты) и 群 (группы). По умолчанию они включены. Каналы оставьте выключенными. Чтобы не отправлять предыдущие сообщения и не создавать сводки, задайте 0 в поле 每次带上前面 и снимите флажок 自动整理每个对话的背景."],
-      ["Выберите русский язык", "В списке 默认译成 выберите 俄语 (русский). В разделе 我看得懂，不用翻译 снимите флажки с языков, с которых нужен перевод. Для перевода с английского снимите флажок 英语. По умолчанию расширение пропускает английский и китайский."],
-      ["Подключите модель", "В разделе 接口 выберите 服务 (провайдер) и укажите 接口地址 (базовый URL), key (ключ) и 模型 (модель). Для работы на компьютере загрузите совместимую модель в LM Studio, запустите локальный сервер и выберите LM Studio（本机）. Если авторизация отключена, введите local в поле ключа."],
-      ["Проверьте черновик", "Модель получит текст и выбранный контекст. Прочитайте уведомление и, если согласны, поставьте флажок и нажмите 保存并测试 (сохранить и проверить). Обновите Telegram Web, откройте тестовый чат и включите 翻译这个对话 через кнопку с двумя стрелками. Нажмите Enter в верхнем поле и проверьте перевод перед отправкой."]
+      [
+        "Начните с одного чата",
+        "До сохранения подключения в разделе 自动翻译 снимите флажки 私聊 (личные чаты) и 群 (группы). По умолчанию они включены. Каналы оставьте выключенными. Чтобы не отправлять предыдущие сообщения и не создавать сводки, задайте 0 в поле 每次带上前面 и снимите флажок 自动整理每个对话的背景."
+      ],
+      [
+        "Выберите русский язык",
+        "В списке 默认译成 выберите 俄语 (русский). В разделе 我看得懂，不用翻译 снимите флажки с языков, с которых нужен перевод. Для перевода с английского снимите флажок 英语. По умолчанию расширение пропускает английский и китайский."
+      ],
+      [
+        "Подключите модель",
+        "В разделе 接口 выберите 服务 (провайдер) и укажите 接口地址 (базовый URL), key (ключ) и 模型 (модель). Для работы на компьютере загрузите совместимую модель в LM Studio, запустите локальный сервер и выберите LM Studio（本机）. Если авторизация отключена, введите local в поле ключа."
+      ],
+      [
+        "Проверьте черновик",
+        "Модель получит текст и выбранный контекст. Прочитайте уведомление и, если согласны, поставьте флажок и нажмите 保存并测试 (сохранить и проверить). Обновите Telegram Web, откройте тестовый чат и включите 翻译这个对话 через кнопку с двумя стрелками. Нажмите Enter в верхнем поле и проверьте перевод перед отправкой."
+      ]
     ]
   }
 }

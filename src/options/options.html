@@ -1,152 +1,155 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>设置 · TG Translate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TG Translate</title>
   <link rel="icon" href="icons/32.png">
   <link rel="stylesheet" href="options.css">
   <script type="module" src="options.js"></script>
 </head>
 <body>
-<main>
+<main hidden>
   <header>
     <img src="icons/48.png" alt="" width="36" height="36">
-    <h1>TG Translate 双向翻译</h1>
+    <h1 dir="ltr">TG Translate</h1>
     <output id="status"></output>
+    <label class="locale">
+      <span data-msg="language"></span>
+      <select id="ui-language"></select>
+    </label>
   </header>
 
   <p class="notice" id="stale" hidden>
-    <span>Telegram 网页是在扩展安装或更新之前打开的，刷新一次才会生效。</span>
-    <button type="button" id="reload">刷新 Telegram 页面</button>
+    <span data-msg="stale"></span>
+    <button type="button" id="reload" data-msg="reload"></button>
   </p>
 
   <section aria-labelledby="t-conn">
     <div class="head">
-      <h2 id="t-conn">接口</h2>
-      <button type="button" id="add">添加接口</button>
+      <h2 id="t-conn" data-msg="connections"></h2>
+      <button type="button" id="add" data-msg="add"></button>
     </div>
-    <p class="hint">支持 Messages 协议（<code>POST …/v1/messages</code>）的服务都可以用，模型名自己填。选中的那个用于翻译，在聊天页面的面板里也能切换。</p>
+    <p class="hint"><span data-msg="compatible"></span> <code dir="ltr">POST …/v1/messages</code></p>
     <ul id="connections"></ul>
 
     <form id="editor" hidden novalidate>
-      <h3 id="editor-title">添加接口</h3>
-      <label>服务
+      <h3 id="editor-title"></h3>
+      <label><span data-msg="provider"></span>
         <select id="f-preset"></select>
       </label>
-      <label>接口地址
-        <input id="f-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com">
+      <label><span data-msg="address"></span>
+        <input id="f-url" type="text" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com">
         <small id="f-url-note"></small>
       </label>
-      <label>key
-        <input id="f-key" type="password" autocomplete="off" spellcheck="false">
+      <label><span data-msg="apiKey"></span>
+        <input id="f-key" dir="ltr" type="password" autocomplete="off" spellcheck="false">
         <small id="f-key-note"></small>
-        <small>读取模型列表和测试都会将 key 发到上方接口。请只使用你信任的服务。</small>
+        <small data-msg="keyHelp"></small>
       </label>
-      <label>模型
+      <label><span data-msg="model"></span>
         <span class="with-button">
-          <input id="f-model" type="text" list="models" autocomplete="off" spellcheck="false" placeholder="服务商文档里的模型名">
-          <button type="button" id="f-models">读取列表</button>
+          <input id="f-model" type="text" dir="ltr" list="models" autocomplete="off" spellcheck="false" data-hint="modelId">
+          <button type="button" id="f-models" data-msg="list"></button>
         </span>
         <datalist id="models"></datalist>
         <small id="f-model-note"></small>
       </label>
-      <label><span>名称<span class="optional">（选填，默认用模型名。几家用同一个模型时写上，才分得清）</span></span>
-        <input id="f-name" type="text" autocomplete="off" maxlength="40">
+      <label><span><span data-msg="name"></span> <span class="optional" data-msg="optionalName"></span></span>
+        <input id="f-name" type="text" dir="auto" autocomplete="off" maxlength="40">
       </label>
       <details id="f-more">
-        <summary>高级</summary>
-        <label>key 的发送方式
+        <summary data-msg="advanced"></summary>
+        <label><span data-msg="authentication"></span>
           <select id="f-auth">
-            <option value="auto">自动（先试 Bearer，再试 x-api-key）</option>
+            <option value="auto"></option>
             <option value="bearer">Authorization: Bearer</option>
             <option value="x-api-key">x-api-key</option>
           </select>
         </label>
-        <label>模型思考
+        <label><span data-msg="thinking"></span>
           <select id="f-thinking">
-            <option value="auto">尽量关掉（更快）</option>
-            <option value="default">不干预，用模型自己的默认</option>
+            <option value="auto" data-msg="fast"></option>
+            <option value="default" data-msg="defaultMode"></option>
           </select>
-          <small>「尽量关掉」会依次尝试几种写法，接口不接受就自动退回默认。</small>
         </label>
-        <label>附加请求体（JSON）
-          <textarea id="f-body" rows="2" spellcheck="false" placeholder='{"top_k": 40}'></textarea>
+        <label><span><span data-msg="body"></span> (JSON)</span>
+          <textarea id="f-body" dir="ltr" rows="2" spellcheck="false" placeholder='{"top_k": 40}'></textarea>
         </label>
-        <label>附加请求头（JSON）
-          <textarea id="f-headers" rows="2" spellcheck="false" placeholder='{"X-Title": "tg"}'></textarea>
+        <label><span><span data-msg="headers"></span> (JSON)</span>
+          <textarea id="f-headers" dir="ltr" rows="2" spellcheck="false" placeholder='{"X-Title": "tg"}'></textarea>
         </label>
       </details>
       <div class="consent">
-        <b>聊天数据将发给所选模型服务</b>
-        <p>默认自动翻译私聊和群消息。翻译会发送待译内容、引用、上下文（含你发的消息）、背景和相关术语。你提交的回复也会发给该服务。自动整理背景会另发最近最多 40 条消息及译文。可在下方调整范围。</p>
-        <a href="https://github.com/akakenle/tg-translate/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">查看隐私政策</a>
-        <label><input type="checkbox" id="f-consent">我同意按以上范围向此接口发送数据。</label>
+        <b data-msg="consentTitle"></b>
+        <p data-msg="consentInfo"></p>
+        <a id="privacy" data-msg="privacy" target="_blank" rel="noreferrer"></a>
+        <label><input type="checkbox" id="f-consent"><span data-msg="consent"></span></label>
       </div>
       <p class="error" id="f-error" role="alert" hidden></p>
       <div class="actions">
-        <button type="submit" class="primary">保存并测试</button>
-        <button type="button" id="cancel">取消</button>
+        <button type="submit" class="primary" data-msg="save"></button>
+        <button type="button" id="cancel" data-msg="cancel"></button>
       </div>
     </form>
   </section>
 
-  <section aria-labelledby="t-trial" id="trial">
-    <h2 id="t-trial">试译</h2>
-    <p class="hint">每行一条消息，自己发的以「我：」开头。可以贴一段真实对话（最多 40 行），看哪个模型翻得好、回得快。</p>
-    <textarea id="trial-text" rows="6" aria-label="试译内容"></textarea>
+  <section aria-labelledby="t-trial" id="trial" hidden>
+    <h2 id="t-trial" data-msg="trial"></h2>
+    <p class="hint" data-msg="trialHint"></p>
+    <textarea id="trial-text" rows="6" dir="auto" data-label="transcript"></textarea>
     <div class="row">
       <div id="trial-connections" class="checks"></div>
-      <button type="button" id="trial-run" class="primary">试译</button>
+      <button type="button" id="trial-run" class="primary" data-msg="compare"></button>
     </div>
     <div id="trial-results"></div>
   </section>
 
   <section aria-labelledby="t-lang">
-    <h2 id="t-lang">翻译</h2>
-    <label class="inline">默认译成
+    <h2 id="t-lang" data-msg="translation"></h2>
+    <label class="inline"><span data-msg="target"></span>
       <select id="target"></select>
-      <input id="target-custom" type="text" maxlength="60" placeholder="例如：粤语口语" aria-label="自定义目标语言" hidden>
+      <input id="target-custom" dir="auto" type="text" maxlength="60" data-hint="languageName" data-label="languageName" hidden>
     </label>
     <fieldset>
-      <legend>我看得懂，不用翻译</legend>
+      <legend data-msg="skip"></legend>
       <div id="read-langs" class="checks"></div>
     </fieldset>
     <fieldset>
-      <legend>自动翻译</legend>
+      <legend data-msg="autoTranslate"></legend>
       <div class="checks">
-        <label><input type="checkbox" data-kind="private">私聊</label>
-        <label><input type="checkbox" data-kind="group">群</label>
-        <label><input type="checkbox" data-kind="channel">频道、收藏夹</label>
+        <label><input type="checkbox" data-kind="private"><span data-msg="private"></span></label>
+        <label><input type="checkbox" data-kind="group"><span data-msg="group"></span></label>
+        <label><input type="checkbox" data-kind="channel"><span data-msg="channel"></span></label>
       </div>
-      <small>每个对话也可以单独开关：点对话顶栏上的双向箭头按钮。</small>
+      <small data-msg="chatHint"></small>
     </fieldset>
-    <label><span>翻译要求<span class="optional">（选填，对所有对话生效）</span></span>
-      <textarea id="instructions" rows="2" maxlength="4000" placeholder="例如：保留对方的敬语语气"></textarea>
+    <label><span data-msg="instructions"></span>
+      <textarea id="instructions" dir="auto" rows="2" maxlength="4000" data-hint="tone"></textarea>
     </label>
-    <label><span>固定译法<span class="optional">（选填，每行一条）</span></span>
-      <textarea id="glossary" rows="4" maxlength="20000" placeholder="견적 = quotation&#10;田中さん = Tanaka-san"></textarea>
+    <label><span data-msg="glossary"></span>
+      <textarea id="glossary" dir="auto" rows="4" maxlength="20000" placeholder="견적 = quotation&#10;田中さん = Tanaka-san"></textarea>
     </label>
   </section>
 
   <section aria-labelledby="t-context">
-    <h2 id="t-context">上下文</h2>
-    <label class="inline">每次带上前面
-      <input id="context-size" type="number" min="0" max="40" step="1"> 条消息
+    <h2 id="t-context" data-msg="context"></h2>
+    <label class="inline"><span data-msg="previous"></span>
+      <input id="context-size" type="number" min="0" max="40" step="1">
     </label>
-    <label class="inline"><input id="auto-summary" type="checkbox">自动整理每个对话的背景</label>
-    <small>每多出 12 条新译文，会把最近最多 40 条消息和译文发给同一模型整理背景。上面的前文条数设为 0 时，这个开关仍然有效。可在对话面板查看和修改背景。</small>
-    <label class="inline">最多同时
-      <input id="concurrency" type="number" min="1" max="8" step="1"> 个请求
+    <label class="inline"><input id="auto-summary" type="checkbox"><span data-msg="summary"></span></label>
+    <small data-msg="summaryInfo"></small>
+    <label class="inline"><span data-msg="concurrency"></span>
+      <input id="concurrency" type="number" min="1" max="8" step="1">
     </label>
   </section>
 
   <section aria-labelledby="t-data">
-    <h2 id="t-data">数据</h2>
-    <p class="hint">翻译时，要翻译的消息、附近的聊天内容（包括你发的）、对话背景、翻译要求和用得到的固定译法，会发到你填的接口。扩展在本机浏览器保存 key、译文和对话背景。Telegram 官方通知（登录验证码）不会被读取。</p>
+    <h2 id="t-data" data-msg="data"></h2>
+    <p class="hint" data-msg="dataHelp"></p>
     <div class="actions">
-      <button type="button" id="clear-cache">清空已保存的译文</button>
-      <button type="button" id="clear-chats">清空所有对话的单独设置和背景</button>
+      <button type="button" id="clear-cache" data-msg="clearCache"></button>
+      <button type="button" id="clear-chats" data-msg="clearChats"></button>
     </div>
   </section>
 </main>

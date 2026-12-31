@@ -1,5 +1,16 @@
 # Chrome 网上应用店资料
 
+## TG Translate — Two-way translation for Telegram Web
+
+Read a translation under each original message in Telegram Web K or A. Type a reply in your language, press Enter in the upper box and review the translated draft before sending.
+
+- Use desktop Chrome 144 or later. Settings support 24 interface languages. Choose your display language separately from the languages you translate.
+- Connect a local model or your own Anthropic Messages-compatible service. The extension is free and open source. API usage may cost extra.
+- Private chats and groups are enabled by default. Choose the scope before saving your connection. The provider you choose receives messages, submitted replies and selected context, which may include your messages. Disable automatic summaries separately to limit shared data.
+- Set a target language, add context per chat and compare models with sample messages. The in-chat controls are currently in Chinese.
+
+This independent extension is not affiliated with Telegram.
+
 ## TG Translate — Telegram 双向翻译
 
 在 Telegram Web 上和海外同事、客户或朋友聊天，原文下方直接显示译文。回复时用你习惯的语言写，TG Translate 会参考对方最近使用的语言，把译文填入 Telegram 的草稿框。确认后再按一次回车发送。
@@ -9,7 +20,7 @@
 - 给不同对话设置目标语言、人物关系和术语。可选用聊天上下文和自动背景摘要。
 - 使用自己的 Anthropic Messages 兼容接口或本机模型，支持试译对比。在线模型可能需要单独付费。
 
-首次使用需要在设置中配置模型地址、API 密钥与模型名称。默认翻译私聊和群消息，跳过中文和英文。若要把英语译成中文，请把目标语言设为简体中文，并在「我看得懂」中取消勾选英语。
+设置页支持 24 种语言，默认跟随浏览器，也可手动选择。在线预设仅提供国际接口。首次使用需要在设置中配置模型地址、API 密钥与模型名称。默认翻译私聊和群消息，跳过中文和英文。若要把英语译成中文，请把目标语言设为简体中文，并在「我看得懂」中取消勾选英语。
 
 数据由浏览器直接发送给你配置的模型服务，可能包含消息、引用、你发过的文字、你提交的回复和对话背景。你可以关闭不需要的对话类型、将前文条数设为 0 并关闭自动整理。请仅在有权分享的对话中使用。TG Translate 是独立的开源工具，与 Telegram 官方无隶属关系。
 

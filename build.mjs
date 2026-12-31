@@ -2,17 +2,39 @@
  * 打包到 dist/。加 --test 则打包两份测试版，都允许访问本机的假接口（自动化测试点不了浏览器的授权弹窗）：
  * dist-test/ 的影子 DOM 是开放的，测试才看得到里面；dist-test-closed/ 和正式版一样是封闭的。
  */
-import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+
+// Chrome localizes installation details separately from the settings page's language override.
+async function packMetadata(out) {
+  const folder = root + 'src/options/locales/';
+  const chromeTags = {'zh-hans': ['zh_CN'], 'zh-hant': ['zh_TW'], pt: ['pt_BR', 'pt_PT']};
+  for(const file of await readdir(folder)) {
+    if(!file.endsWith('.json')) continue;
+    const tag = file.slice(0, -5);
+    const {extensionName, description, settings} = JSON.parse(await readFile(folder + file, 'utf8'));
+    const messages = {
+      extensionName: {message: extensionName},
+      description: {message: description},
+      settingsTitle: {message: 'TG Translate · ' + settings}
+    };
+    for(const code of chromeTags[tag] ?? [tag]) {
+      const dest = out + '_locales/' + code;
+      await mkdir(dest, {recursive: true});
+      await writeFile(dest + '/messages.json', JSON.stringify(messages));
+    }
+  }
+}
 
 async function pack(folder, {test = false, open = false} = {}) {
   const out = root + folder + '/';
   await rm(out, {recursive: true, force: true});
   await mkdir(out, {recursive: true});
   await cp(root + 'static', out, {recursive: true});
+  await packMetadata(out);
   await cp(root + 'src/options/options.html', out + 'options.html');
   await cp(root + 'src/options/options.css', out + 'options.css');
 

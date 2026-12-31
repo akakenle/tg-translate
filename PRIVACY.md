@@ -2,7 +2,7 @@
 
 [English](#english)
 
-生效日期为 2026 年 12 月 30 日，适用于 TG Translate 浏览器扩展 1.2.1 和 1.2.2。
+生效日期为 2026 年 12 月 30 日，适用于 TG Translate 浏览器扩展 1.2.1、1.2.2 和 1.3.0。
 
 TG Translate 是独立开发的 Telegram 网页版翻译工具。扩展在浏览器里运行，直接连接你配置的模型服务。项目没有接收聊天记录或 API 密钥的自营中转服务器，不使用广告、分析 SDK 或追踪像素。
 
@@ -36,7 +36,7 @@ TG Translate 是独立开发的 Telegram 网页版翻译工具。扩展在浏览
 
 ### TG Translate privacy policy
 
-Effective December 30, 2026, for extension versions 1.2.1 and 1.2.2.
+Effective December 30, 2026, for extension versions 1.2.1, 1.2.2 and 1.3.0.
 
 TG Translate is an independent extension for Telegram Web. It connects directly to the model service you configure. The project runs no relay server for chats or API keys and uses no ads, analytics SDKs or tracking pixels in the extension.
 
