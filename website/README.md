@@ -50,3 +50,21 @@ LIVE=1 node website/check.mjs
 4. 每天将结果与已发布的变更、待复查日期写入 `.seo/YYYY-MM-DD.md`。比较最近有数据的 7 天和 28 天与各自前一期。CTR 使用总点击除以总展示，排名按展示次数加权。缺日时不计算完整周期增减。搜索报告和密钥均不得放入 public、dist 或 Git。
 
 可选的只读 API 方式支持 GSC_ACCESS_TOKEN 或 GSC_CREDENTIALS_FILE，后者指向仓库外已有读取权限的服务账号 JSON。仅请求 webmasters.readonly。先查域资源，权限不足或资源不存在时查 HTTPS 前缀资源。使用 `node --test website/search-console.test.mjs` 检查时区、缺失日期和加权统计。
+
+## 服务引导与金额测算
+
+英文入口为 [/#providers](https://tgtranslate.app/#providers)，其他语言在各自网址后加同一锚点。官网和扩展共用 `src/options/starters.json` 的服务、模型、密钥入口和价格链接，不在网站收集或代填密钥。更新模型时同步复核 Messages 支持、服务商标价及限时优惠。官网和扩展统一按指定线路的优惠价举例，不显示截止时间，也不根据日期推断续期。调整示例费率时更新 `src/options/budget.ts`，折扣比例变化时同步 24 种语言的 `src/options/estimates.json`。
+
+**2027-01-01 样本**　[AIHubMix 说明](https://aihubmix.com/blog/how-to-use-deepseek-v4-1-flash-1214-setup-keys-and-first-call)和[模型页](https://aihubmix.com/model/deepseek-v4.1-flash-1214)提供活动参考费率和线路详情。每百万输入 / 输出 token 的常规参考价为 0.1617 / 0.6468 美元，活动算例为 0.0485 / 0.194 美元。费率是当日参考，非全渠道保证。1 美元表示已用额度，不是最低充值额。
+
+为复核字符数，分别将下列每一行原文传给 `src/worker/prompt.ts` 的 `buildTranslationPrompt`。使用 outgoing、private、en，单条消息为 `{who:'me',key:'draft',text}`，其余上下文、背景、术语、摘要和自定义指令留空。按 [DeepSeek 官方 V4 分词器](https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/) 不加特殊 token 分别统计 system 和 user，以及带单个 `<t id="311">…</t>` 标签的人工拟译，不代表真实模型回复。
+
+| 中文原文 | 英文样例 |
+| --- | --- |
+| 这批货预计周五从仓库发出，下周一能送达。 | We expect to ship from our warehouse on Friday and deliver next Monday. |
+| 请您确认收货地址和联系电话是否仍然有效。 | Please confirm that your shipping address and phone number are still valid. |
+| 如果需要更改地址，请在明天下午前告诉我。 | If you need to change the address, please let me know by tomorrow afternoon. |
+| 本次订单共百件，分两箱寄出，每箱五十件。 | Your order of 100 items will ship in two boxes of 50 each. |
+| 快递取件后我会把物流单号发给您，请查收。 | I'll send you the tracking number once the courier picks it up. Please keep an eye out for it. |
+
+100 个中文字符（含标点）拆 5 条回复，共 1,146 输入、117 输出 token。每美元可处理字符数为 `100 × 1,000,000 / (1146 × 输入价 + 117 × 输出价)`。若每条都带 15 条同长度前文（循环上表 3 遍，先对方后自己交替），输入升至 2,661。按缓存未命中、不含服务端封装、推理、额外摘要和重试估算。收件与草稿的提示词不同，不能直接将本例套用到收件翻译。

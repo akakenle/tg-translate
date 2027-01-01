@@ -8,6 +8,8 @@ import {
 import type {ApiErrorInfo, AuthMode, ChatKind, Connection, Settings, ThinkingMode, TranscriptLine} from '../shared/types';
 import {normalizeBaseUrl} from '../shared/url';
 import {PRESETS} from './presets';
+import starters from './starters.json';
+import {budget} from './budget';
 import {languageName, locales, localize, resolveLocale, rtl, t, UI_KEY, type Message} from './i18n';
 
 const TELEGRAM = 'https://web.telegram.org/*';
@@ -193,8 +195,61 @@ function presetHint(): void {
   else if(note) target.textContent = t(note);
 }
 
+function buildStarters(): void {
+  for(const [id, provider] of Object.entries(starters)) {
+    const free = id === 'openrouter';
+    const button = h('button', {type: 'button', 'data-provider': id, onclick: () => {
+      // An advanced body can override the displayed model or add paid fallbacks.
+      // Starter buttons always create a plain request for the exact advertised model.
+      for(const field of fields) {
+        if(field.id !== 'f-key') field.values.delete(new URL(provider.baseUrl).origin);
+        $(field.id).value = '';
+      }
+      $('f-auth').value = 'auto';
+      $('f-thinking').value = 'auto';
+      $('f-preset').value = String(PRESETS.findIndex(p => p.baseUrl === provider.baseUrl));
+      // Choosing a specific model is explicit. A regular provider change still respects custom IDs.
+      $('f-model').value = provider.model;
+      choosePreset();
+      formError();
+      $('f-key').focus();
+    }}, h('bdi', {dir: 'ltr'}, free ? provider.label : 'AIHubMix · DeepSeek'),
+    localized(free ? 'freePlan' : 'paidPlan'), h('code', {dir: 'ltr'}, provider.model));
+    const rates = h('a', {href: provider.rates, target: '_blank', rel: 'noopener noreferrer'}, localized('seeRates'), ' ↗');
+    const card = h('div', {}, button, h('small', {}, localized(free ? 'freeInfo' : 'paidInfo'), ' ', rates));
+    if(!free) card.append(h('details', {id: 'estimate'}, h('summary', {}), h('small', {})));
+    $('starter-choices').append(card);
+  }
+}
+
+function refreshBudget(): void {
+  const quote = budget(document.documentElement.lang);
+  $('estimate').querySelector('summary')!.textContent = quote.summary;
+  $('estimate').querySelector('small')!.textContent = [quote.promo, quote.basis, quote.rates].filter(Boolean).join(' · ');
+}
+
+function syncStarter(): void {
+  const url = normalizeBaseUrl($('f-url').value);
+  const keyLink = $<HTMLAnchorElement>('create-key');
+  keyLink.hidden = true;
+  keyLink.removeAttribute('href');
+  for(const [id, provider] of Object.entries(starters)) {
+    const match = url.ok && url.baseUrl === provider.baseUrl;
+    const selected = match && $('f-model').value.trim() === provider.model && !$('f-body').value.trim();
+    document.querySelector(`[data-provider="${id}"]`)!.setAttribute('aria-pressed', String(selected));
+    if(match) {
+      keyLink.href = provider.keys;
+      keyLink.textContent = provider.label + ' · ' + t('getKey') + ' ↗';
+      keyLink.hidden = false;
+    }
+  }
+}
+
 function openEditor(conn: Connection | null): void {
   editing = conn ?? newConnection();
+  $('starters').hidden = !!conn;
+  $('single-chat').hidden = !!conn || settings.connections.length > 0;
+  $('f-single').checked = false;
   $('f-consent').checked = false;
   const known = PRESETS.findIndex((p) => p.baseUrl === editing!.baseUrl);
   editorTitle();
@@ -221,7 +276,8 @@ function openEditor(conn: Connection | null): void {
   $('cancel').hidden = !settings.connections.length;
   $('editor').hidden = false;
   $('add').hidden = true;
-  $(conn ? 'f-model' : 'f-preset').focus();
+  if(conn) $('f-model').focus();
+  else $('starter-choices').querySelector('button')!.focus({preventScroll: !settings.connections.length});
 }
 
 function closeEditor(): void {
@@ -285,6 +341,7 @@ function describeKey(): void {
 
 /** 把最终的请求地址写出来，粘贴错了一眼就能看到。 */
 function describeUrl(): void {
+  syncStarter();
   const note = $('f-url-note');
   const value = $('f-url').value;
   note.classList.remove('warn');
@@ -357,6 +414,7 @@ function readForm(needModel: boolean): {conn: Connection, origin: string} | null
 }
 
 async function save(conn: Connection, granted: Promise<boolean>): Promise<void> {
+  const single = !$('single-chat').hidden && $('f-single').checked;
   try {
     if(!await granted) return formError('permission');
   } catch {
@@ -366,6 +424,11 @@ async function save(conn: Connection, granted: Promise<boolean>): Promise<void> 
   await update((s) => {
     const at = s.connections.findIndex((c) => c.id === conn.id);
     if(at < 0) {
+      if(single && !s.connections.length) {
+        s.autoTranslate = {private: false, group: false, channel: false};
+        s.contextSize = 0;
+        s.autoSummary = false;
+      }
       s.connections.push(conn);
       // 新加的多半就是想用的
       s.activeId = conn.id;
@@ -551,6 +614,7 @@ async function checkTabs(): Promise<void> {
 function applyLanguage(choice: unknown): void {
   const tag = resolveLocale(choice, chrome.i18n.getUILanguage());
   localize(tag);
+  refreshBudget();
   const picker = $<HTMLSelectElement>('ui-language');
   picker.options[0]!.text = t('automatic');
   picker.value = typeof choice === 'string' && locales.includes(choice) ? choice : '';
@@ -592,6 +656,7 @@ async function start(): Promise<void> {
   $('f-preset').append(new Option('', '-1'), ...PRESETS.map((p, i) => new Option(p.label, String(i))));
   $('target').append(...LANGUAGES.map(l => new Option('', l.code)), new Option('', CUSTOM));
   $('read-langs').append(...READABLE.map(code => h('label', {}, h('input', {type: 'checkbox', value: code}), h('span', {}))));
+  buildStarters();
   applyLanguage(uiLanguage);
   picker.addEventListener('change', () => {
     void chrome.storage.local.set({[UI_KEY]: picker.value}).catch(() => status(t('saveFailed')));
@@ -606,6 +671,8 @@ async function start(): Promise<void> {
   $('add').addEventListener('click', () => openEditor(null));
   $('cancel').addEventListener('click', closeEditor);
   $('f-preset').addEventListener('change', choosePreset);
+  $('f-model').addEventListener('input', syncStarter);
+  $('f-body').addEventListener('input', syncStarter);
   for(const {id, values} of fields) {
     $(id).addEventListener('input', () => {
       const now = typedOrigin();
@@ -645,7 +712,9 @@ async function start(): Promise<void> {
   $('reload').addEventListener('click', () => {
     void staleTabs().then((tabs) => Promise.all(tabs.map((tab) => chrome.tabs.reload(tab.id!)))).then(() => ($('stale').hidden = true));
   });
-  document.addEventListener('visibilitychange', () => document.hidden || void checkTabs());
+  document.addEventListener('visibilitychange', () => {
+    if(!document.hidden) void checkTabs();
+  });
   void checkTabs();
 
   chrome.storage.onChanged.addListener((changes, area) => {

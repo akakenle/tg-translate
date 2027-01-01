@@ -1,6 +1,8 @@
 import {existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, copyFileSync, cpSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import starters from '../src/options/starters.json' with {type: 'json'};
+import {budget} from '../src/options/budget.ts';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
 const out = join(root, 'dist');
@@ -57,6 +59,35 @@ const demos = {
 };
 const shots=['01-chat','02-reply','03-panel'];
 const guides=JSON.parse(readFileSync(join(root,'guides.json'),'utf8'));
+function providerGuide(tag, copy) {
+ const quote=budget(tag);
+ const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${html(label)} ${icon('arrow',16)}</a>`;
+ function card(p,free){
+  return `<article>
+    <div class="provider-title"><h4 dir="ltr">${free?'OpenRouter':'AIHubMix · DeepSeek'}</h4>
+      <span>${html(free?copy.freePlan:copy.paidPlan)}</span></div>
+    <p>${html(free?copy.freeInfo:copy.paidInfo)}</p>
+    <dl>
+     <div><dt>${html(copy.address)}</dt><dd><code dir="ltr">${p.baseUrl}</code></dd></div>
+     <div><dt>${html(copy.model)}</dt><dd><code dir="ltr">${p.model}</code>
+       <button type="button" data-copy="${html(quote.copied)}" hidden>${html(quote.copy)}</button></dd></div>
+    </dl>
+    <div class="provider-links">${link(p.keys,copy.getKey)}${link(p.rates,copy.seeRates)}</div>
+   </article>`;
+ }
+ return `<div id="providers">
+  <h3>${html(copy.quickStart)}</h3>
+  <p>${html(copy.keySteps)}</p>
+  <div class="provider-grid">${card(starters.openrouter,true)}${card(starters.aihubmix,false)}</div>
+  <div class="estimate"><div><strong dir="ltr">AIHubMix · DeepSeek</strong>
+   <b>${html(quote.summary)}</b>
+   <small class="offer">${html(quote.promo)}</small>
+   <small>${html(quote.rates)}</small>
+   </div><p>${html(quote.basis)}</p>
+  </div>
+  <p class="scope">${icon('tune',18)} <span>${html(copy.tryOne)} ${html(copy.consentInfo)}</span></p>
+ </div>`;
+}
 function setupHelp(tag){
  const guide=guides[tag];
  if(!guide)return '';
@@ -74,6 +105,7 @@ const json = o=>JSON.stringify(o).replaceAll('<','\\u003c');
 const label = l=>`<a lang="${l.tag}" dir="auto" hreflang="${l.tag}" href="${l.path}">${html(l.native)}</a>`;
 function page(l){
  const {tag,path,url,native}=l;
+ const copy=JSON.parse(readFileSync(join(root,'../src/options/locales',tag.toLowerCase()+'.json'),'utf8'));
  const [[,,keyword,headline,accent],[description],[features,guide,faq,installLabel,steps,free,key,language],
  [online,placeholder,translate,tryIt,reset,q1,q2,answer,draft],[how,...items],[start,...setup],[faqTitle,...faqs],
  [privacy,support,independent,zoom,close,works,extension]]=l.rows.map(row=>row.map(html));
@@ -136,7 +168,7 @@ ${links}
 <h1><span>${headline}</span> <em>${accent}</em></h1>
 <p>${description}</p>
 <div class="actions">${cta}<a class="btn secondary" href="#setup">${icon('book')}${steps}</a></div>
-<div class="meta"><span>${icon('code',17)}${free}</span><span>${icon('key',16)}${key}</span></div>
+<div class="meta"><span>${icon('code',17)}${free}</span><a href="#providers" title="${key}">${icon('key',16)}OpenRouter · ${html(copy.freePlan)} ${icon('down',14)}</a></div>
 </div>
 <div class="art">
 <div class="halo"></div>
@@ -165,6 +197,7 @@ ${shots.map((file,i)=>`<article><h3><button type="button" data-slide="${file}" d
 </div><dialog id="full"><button aria-label="${close}">×</button><img alt=""></dialog></section>
 <section class="install" id="setup"><div class="wrap section"><h2>${start}</h2>
 <ol>${[0,1,2].map(i=>`<li><h3>${setup[i*2]}</h3><p>${setup[2*i+1]}</p>${i===0?cta:i===2?'<a href="https://web.telegram.org/k/">Telegram Web K ↗</a> · <a href="https://web.telegram.org/a/">Web A ↗</a>':''}</li>`).join('')}</ol>
+${providerGuide(tag,copy)}
 ${setupHelp(tag)}
 </div></section>
 <section class="section wrap questions" id="faq"><h2>${faqTitle}</h2>

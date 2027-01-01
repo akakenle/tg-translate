@@ -2,6 +2,8 @@ import {chromium} from 'playwright';
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {fileURLToPath} from 'node:url';
+import {budget} from '../src/options/budget.ts';
+import starters from '../src/options/starters.json' with {type: 'json'};
 
 const root = new URL('./dist/',import.meta.url);
 const site = 'https://tgtranslate.app';
@@ -89,6 +91,26 @@ try {
   }
   assert.doesNotMatch(await response.text(),/chrome:\/\/extensions|releases\/download|\.zip\b|\bdownloadUrl\b/i);
   assert.equal(result.alternates[result.lang],url);
+  assert.equal(await p.locator('.hero a[href="#providers"]').count(),1);
+  const cards=p.locator('#providers article');
+  for(const [index,provider] of Object.values(starters).entries()){
+   const card=cards.nth(index);
+   assert.deepEqual(await card.locator('code').allTextContents(),[provider.baseUrl,provider.model]);
+   assert.deepEqual(await card.locator('a').evaluateAll(as=>as.map(a=>a.href)),[provider.keys,provider.rates]);
+  }
+  assert.equal(await p.locator('#providers input').count(),0);
+  const estimate=budget(result.lang);
+  assert.equal(await p.locator('.estimate b').innerText(),estimate.summary);
+  assert.equal(await p.locator('.estimate .offer').innerText(),estimate.promo);
+  if(!audit){
+   if(!live && result.lang==='en'){
+    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedId=text}}}));
+    for(const [index,provider] of Object.values(starters).entries()){
+     await cards.nth(index).locator('button').click();
+     assert.equal(await p.evaluate(()=>window.copiedId),provider.model);
+    }
+   }
+  }
   for(const u of urls) assert(result.links.includes(u));
   const faqCount=readFileSync(new URL('../locales/'+result.lang.toLowerCase()+'.txt',root),'utf8').split('\n')[6].split('|').length;
   assert.equal(await p.locator('#faq details').count(),(faqCount-1)/2,url);

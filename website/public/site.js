@@ -71,3 +71,25 @@ function showSettings(){
 }
 window.addEventListener('hashchange', showSettings);
 showSettings();
+
+// Copy only a public model ID. Credentials never enter this page.
+for(const button of document.querySelectorAll('#providers [data-copy]')) {
+  const code = button.previousElementSibling, label = button.textContent;
+  let reset;
+  button.hidden = false;
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = button.dataset.copy;
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = label; }, 1800);
+    } catch {
+      // Even if clipboard access is denied the ID can be copied manually.
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  };
+}

@@ -1,0 +1,194 @@
+{
+  "ar": {
+    "summary": "نحو {count} حرف صيني مقابل دولار أمريكي واحد",
+    "basis": "مثال تقديري · ترجمة ردود من 20 حرفًا صينيًا لكل رد إلى الإنجليزية، دون رسائل سابقة أو ملخصات أو استدلال أو إعادة المحاولة. تختلف التكلفة حسب مسار الطلب ووقته.",
+    "promo": "مثال على التكلفة بخصم 70٪ على المسارات المؤهلة",
+    "price": "بالدولار الأمريكي لكل مليون رمز · الإدخال / الإخراج",
+    "copy": "نسخ معرّف النموذج",
+    "copied": "تم النسخ"
+  },
+  "de": {
+    "summary": "Etwa {count} chinesische Schriftzeichen für 1 US-Dollar",
+    "basis": "Rechenbeispiel · Pro Antwort werden 20 chinesische Schriftzeichen ins Englische übersetzt. Ohne Verlauf, Zusammenfassungen, Reasoning oder erneute Versuche. Die Kosten variieren je nach Route und Uhrzeit.",
+    "promo": "Rechenbeispiel mit 70 % Rabatt auf ausgewählten Routen",
+    "price": "USD pro Million Token · Eingabe / Ausgabe",
+    "copy": "Modell-ID kopieren",
+    "copied": "Kopiert"
+  },
+  "en": {
+    "summary": "About {count} Chinese characters per US$1",
+    "basis": "Example only · 20 Chinese characters per reply, translated into English with no history, summaries, reasoning or retries. Actual costs vary by route and time.",
+    "promo": "Example at 70% off on eligible routes",
+    "price": "USD per million tokens · input / output",
+    "copy": "Copy model ID",
+    "copied": "Copied"
+  },
+  "es": {
+    "summary": "Unos {count} caracteres chinos por 1 USD",
+    "basis": "Ejemplo orientativo · Se traducen al inglés 20 caracteres chinos por respuesta, sin historial, resúmenes, razonamiento ni reintentos. El coste varía según la ruta y la hora.",
+    "promo": "Ejemplo con un 70 % de descuento en rutas seleccionadas",
+    "price": "USD por millón de tokens · entrada / salida",
+    "copy": "Copiar ID del modelo",
+    "copied": "Copiado"
+  },
+  "fa": {
+    "summary": "حدود {count} نویسهٔ چینی با ۱ دلار آمریکا",
+    "basis": "مثال تقریبی · ترجمهٔ هر پاسخ ۲۰ نویسه‌ای از چینی به انگلیسی، بدون سابقهٔ گفتگو، خلاصه‌سازی، استدلال یا تلاش مجدد. هزینه به مسیر و زمان درخواست بستگی دارد.",
+    "promo": "نمونهٔ محاسبه با ۷۰٪ تخفیف در مسیرهای منتخب",
+    "price": "دلار آمریکا به ازای هر یک میلیون توکن · ورودی / خروجی",
+    "copy": "کپی شناسهٔ مدل",
+    "copied": "کپی شد"
+  },
+  "fil": {
+    "summary": "Mga {count} karakter na Tsino sa bawat US$1",
+    "basis": "Halimbawa lang · Isinasalin sa Ingles ang 20 karakter na Tsino sa bawat sagot. Walang kasamang mga naunang mensahe, buod, pangangatwiran o muling pagsubok. Nag-iiba ang gastos ayon sa ruta at oras.",
+    "promo": "Halimbawa ng gastos na may 70% diskuwento sa mga piling ruta",
+    "price": "USD kada milyong token · input / output",
+    "copy": "Kopyahin ang ID ng modelo",
+    "copied": "Nakopya na"
+  },
+  "fr": {
+    "summary": "Environ {count} caractères chinois pour 1 $ US",
+    "basis": "Exemple indicatif · Traduction en anglais de 20 caractères chinois par réponse, sans historique, résumé, raisonnement ni nouvelle tentative. Le coût varie selon la route et l’heure.",
+    "promo": "Exemple avec 70 % de réduction sur certaines routes",
+    "price": "USD par million de tokens · entrée / sortie",
+    "copy": "Copier l’identifiant du modèle",
+    "copied": "Copié"
+  },
+  "he": {
+    "summary": "כ־{count} תווים בסינית לדולר אמריקאי אחד",
+    "basis": "דוגמה בלבד · תרגום של 20 תווים מסינית לאנגלית בכל תשובה, ללא היסטוריה, סיכומים, הסקה או ניסיונות חוזרים. העלות משתנה לפי נתיב הבקשה והשעה.",
+    "promo": "דוגמה לחישוב עם 70% הנחה במסלולים נבחרים",
+    "price": "דולר ארה״ב למיליון טוקנים · קלט / פלט",
+    "copy": "העתקת מזהה המודל",
+    "copied": "הועתק"
+  },
+  "hi": {
+    "summary": "1 अमेरिकी डॉलर में लगभग {count} चीनी अक्षर",
+    "basis": "सिर्फ़ एक उदाहरण · हर जवाब में 20 चीनी अक्षरों का अंग्रेज़ी में अनुवाद। इसमें पिछले संदेश, सारांश, रीज़निंग या दोबारा किए गए प्रयास शामिल नहीं हैं। खर्च रूट और समय के अनुसार बदलता है।",
+    "promo": "चुनिंदा रूट पर 70% की छूट के आधार पर अनुमान",
+    "price": "प्रति 10 लाख टोकन की कीमत अमेरिकी डॉलर में · इनपुट / आउटपुट",
+    "copy": "मॉडल आईडी कॉपी करें",
+    "copied": "कॉपी किया गया"
+  },
+  "id": {
+    "summary": "Sekitar {count} karakter Mandarin per US$1",
+    "basis": "Contoh estimasi · Setiap balasan berisi 20 karakter Mandarin yang diterjemahkan ke bahasa Inggris tanpa riwayat, ringkasan, penalaran, atau percobaan ulang. Biaya bergantung pada rute dan waktu.",
+    "promo": "Contoh perhitungan dengan diskon 70% untuk rute tertentu",
+    "price": "USD per sejuta token · masukan / keluaran",
+    "copy": "Salin ID model",
+    "copied": "Disalin"
+  },
+  "it": {
+    "summary": "Circa {count} caratteri cinesi per 1 USD",
+    "basis": "Esempio indicativo · Traduzione in inglese di 20 caratteri cinesi per risposta, senza cronologia, riepiloghi, ragionamento o ulteriori tentativi. Il costo varia in base al percorso e all’ora.",
+    "promo": "Esempio con uno sconto del 70% sui percorsi selezionati",
+    "price": "USD per milione di token · input / output",
+    "copy": "Copia ID modello",
+    "copied": "Copiato"
+  },
+  "ja": {
+    "summary": "1米ドルで中国語の原文を約{count}文字翻訳",
+    "basis": "試算例 · 返信1件につき中国語20文字を英語に翻訳。履歴、要約、推論、再試行は含みません。実際の料金は接続経路や時間帯によって異なります。",
+    "promo": "対象の接続経路で70%オフの場合の試算",
+    "price": "100万トークンあたりの米ドル料金 · 入力 / 出力",
+    "copy": "モデルIDをコピー",
+    "copied": "コピーしました"
+  },
+  "ko": {
+    "summary": "미화 1달러로 중국어 원문 약 {count}자 번역",
+    "basis": "예시 · 답장 한 건당 중국어 20자를 영어로 번역하며 이전 대화, 요약, 추론, 재시도는 제외합니다. 실제 비용은 요청 경로와 시간대에 따라 달라집니다.",
+    "promo": "일부 경로에서 70% 할인을 적용한 계산 예시",
+    "price": "토큰 100만 개당 요금(USD) · 입력 / 출력",
+    "copy": "모델 ID 복사",
+    "copied": "복사됨"
+  },
+  "ms": {
+    "summary": "Kira-kira {count} aksara Cina bagi setiap AS$1",
+    "basis": "Contoh anggaran · Setiap balasan mengandungi 20 aksara Cina yang diterjemahkan ke bahasa Inggeris tanpa sejarah perbualan, ringkasan, penaakulan atau percubaan semula. Kos bergantung pada laluan dan masa.",
+    "promo": "Contoh anggaran dengan diskaun 70% untuk laluan terpilih",
+    "price": "USD bagi setiap sejuta token · input / output",
+    "copy": "Salin ID model",
+    "copied": "Disalin"
+  },
+  "nl": {
+    "summary": "Ongeveer {count} Chinese tekens voor 1 Amerikaanse dollar",
+    "basis": "Rekenvoorbeeld · Per antwoord worden 20 Chinese tekens naar het Engels vertaald, zonder chatgeschiedenis, samenvattingen, redeneerstappen of nieuwe pogingen. De kosten verschillen per route en tijdstip.",
+    "promo": "Rekenvoorbeeld met 70% korting op geselecteerde routes",
+    "price": "USD per miljoen tokens · invoer / uitvoer",
+    "copy": "Model-ID kopiëren",
+    "copied": "Gekopieerd"
+  },
+  "pl": {
+    "summary": "Około {count} chińskich znaków za 1 USD",
+    "basis": "Przykładowe wyliczenie · Każda odpowiedź zawiera 20 chińskich znaków tłumaczonych na angielski, bez historii rozmowy, podsumowań, rozumowania i ponownych prób. Koszt zależy od trasy i pory dnia.",
+    "promo": "Przykładowe wyliczenie z 70% zniżki na wybranych trasach",
+    "price": "USD za milion tokenów · wejście / wyjście",
+    "copy": "Kopiuj identyfikator modelu",
+    "copied": "Skopiowano"
+  },
+  "pt": {
+    "summary": "Cerca de {count} caracteres chineses por US$ 1",
+    "basis": "Exemplo de cálculo · Cada resposta contém 20 caracteres chineses traduzidos para o inglês, sem histórico, resumos, raciocínio ou novas tentativas. O custo varia conforme a rota e o horário.",
+    "promo": "Exemplo com 70% de desconto nas rotas selecionadas",
+    "price": "USD por milhão de tokens · entrada / saída",
+    "copy": "Copiar ID do modelo",
+    "copied": "Copiado"
+  },
+  "ru": {
+    "summary": "Около {count} китайских иероглифов за 1 доллар США",
+    "basis": "Пример расчёта · В каждом ответе 20 китайских иероглифов переводятся на английский без истории чата, сводок, рассуждений и повторных попыток. Цена зависит от маршрута и времени запроса.",
+    "promo": "Пример расчёта со скидкой 70 % на отдельных маршрутах",
+    "price": "Доллары США за миллион токенов · ввод / вывод",
+    "copy": "Скопировать ID модели",
+    "copied": "Скопировано"
+  },
+  "th": {
+    "summary": "1 ดอลลาร์สหรัฐแปลได้ประมาณ {count} ตัวอักษรจีน",
+    "basis": "ตัวอย่างการคำนวณ · แปลข้อความตอบกลับภาษาจีนครั้งละ 20 ตัวอักษรเป็นภาษาอังกฤษ โดยไม่ใช้ประวัติแชต สรุป การให้เหตุผล หรือการลองใหม่ ค่าใช้จ่ายจริงขึ้นอยู่กับเส้นทางและเวลา",
+    "promo": "ตัวอย่างการคำนวณเมื่อได้รับส่วนลด 70% ในเส้นทางที่ร่วมรายการ",
+    "price": "ดอลลาร์สหรัฐต่อล้านโทเคน · ขาเข้า / ขาออก",
+    "copy": "คัดลอกรหัสโมเดล",
+    "copied": "คัดลอกแล้ว"
+  },
+  "tr": {
+    "summary": "1 ABD dolarıyla yaklaşık {count} Çince karakter",
+    "basis": "Örnek hesaplama · Yanıt başına 20 Çince karakter İngilizceye çevrilir. Sohbet geçmişi, özetler, akıl yürütme ve yeniden denemeler hariçtir. Maliyet rotaya ve saate göre değişir.",
+    "promo": "Seçili rotalarda %70 indirimle örnek hesaplama",
+    "price": "Milyon token başına ABD doları · girdi / çıktı",
+    "copy": "Model kimliğini kopyala",
+    "copied": "Kopyalandı"
+  },
+  "uk": {
+    "summary": "Приблизно {count} китайських ієрогліфів за 1 долар США",
+    "basis": "Приклад розрахунку · У кожній відповіді 20 китайських ієрогліфів перекладаються англійською без історії чату, підсумків, міркувань і повторних спроб. Вартість залежить від маршруту й часу запиту.",
+    "promo": "Приклад розрахунку зі знижкою 70 % на окремих маршрутах",
+    "price": "Долари США за мільйон токенів · вхід / вихід",
+    "copy": "Скопіювати ідентифікатор моделі",
+    "copied": "Скопійовано"
+  },
+  "vi": {
+    "summary": "Khoảng {count} ký tự tiếng Trung cho mỗi 1 USD",
+    "basis": "Ví dụ ước tính · Mỗi câu trả lời gồm 20 ký tự tiếng Trung được dịch sang tiếng Anh, không kèm lịch sử trò chuyện, tóm tắt, suy luận hay lần thử lại. Chi phí thực tế tùy theo tuyến và thời điểm.",
+    "promo": "Ví dụ tính theo mức giảm 70% trên một số tuyến",
+    "price": "USD trên một triệu token · đầu vào / đầu ra",
+    "copy": "Sao chép ID mô hình",
+    "copied": "Đã sao chép"
+  },
+  "zh-hans": {
+    "summary": "1 美元约可翻译 {count}字",
+    "basis": "估算示例 · 每条回复按 20 个汉字译成英文计算，不带历史消息，关闭摘要和推理，不计重试。实际费用随线路和时段变化。",
+    "promo": "按指定线路三折优惠价估算",
+    "price": "每百万 token 的美元价格 · 输入 / 输出",
+    "copy": "复制模型 ID",
+    "copied": "已复制"
+  },
+  "zh-hant": {
+    "summary": "1 美元約可翻譯 {count}字",
+    "basis": "估算範例 · 每則回覆以 20 個中文字譯成英文計算，不含歷史訊息，關閉摘要和推理，不計重試。實際費用依路線和時段而異。",
+    "promo": "以指定路線的三折優惠價估算",
+    "price": "每百萬個 token 的美元價格 · 輸入 / 輸出",
+    "copy": "複製模型 ID",
+    "copied": "已複製"
+  }
+}

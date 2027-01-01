@@ -236,3 +236,32 @@ footer p{font-size:13px;margin-top:8px}
 @media(max-width:375px){.tools{gap:9px}.brand{font-size:16px}.bar{gap:6px}}
 .copy>p{text-wrap:pretty}
 .chatbar img{border-radius:50%}
+
+.meta a{display:flex;align-items:center;gap:6px;color:var(--blue)}
+.meta a svg{color:inherit}
+.meta a:hover,.provider-links a:hover,#providers button:hover{text-decoration:underline}
+#providers{margin-top:48px;border-top:1px solid #cedff4;padding-top:36px;overflow-wrap:anywhere}
+#providers h3{font-size:clamp(24px,3vw,34px);line-height:1.24}
+#providers p{font-size:15px;line-height:1.65;color:var(--muted)}
+#providers>p{margin-top:12px}
+.provider-grid,.estimate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.provider-grid article{display:flex;flex-direction:column;background:white;border:1px solid #d7e4f7;border-radius:18px;padding:clamp(16px,2.4vw,28px);gap:14px}
+.provider-title,.provider-links,#providers dd{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.provider-title{justify-content:space-between}
+.provider-title h4{margin:0;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.provider-title span{font-size:13px;font-weight:730;color:#1458b6;background:#edf5ff;padding:4px 10px;border-radius:12px}
+.provider-grid article:first-child .provider-title span{background:#e0f7ef;color:#076848}
+#providers dl{margin:auto 0 0;display:grid;gap:10px;padding-block:14px;border-block:1px solid var(--line)}
+#providers dt{font-size:12px;color:var(--muted);font-weight:650}
+#providers dd{margin:3px 0 0;justify-content:space-between}
+#providers code{font:14px/1.5 ui-monospace,monospace;user-select:all}
+#providers button,.provider-links a{color:#0954cb;font-size:13px;font-weight:730}
+.provider-links a{display:inline-flex;align-items:center;gap:5px;padding:9px 0}
+.provider-links a:first-child{background:var(--blue);color:white;padding:10px 16px;border-radius:10px}
+.estimate{background:#e5f0ff;color:#143e77;border-radius:18px;align-items:center;padding:22px 26px;margin-top:16px}
+.estimate strong,.estimate small{font-size:13px;display:block}
+.estimate b{display:block;font-size:21px;line-height:1.35;margin:6px 0}
+.estimate .offer{font-weight:730;color:#096344}
+#providers .scope{display:flex;align-items:flex-start;gap:10px;font-size:13px}
+.scope svg{margin-top:2px}
+@media(max-width:800px){.provider-grid,.estimate{grid-template-columns:1fr;gap:14px}.estimate{padding:18px}}

@@ -1,0 +1,16 @@
+{
+  "openrouter": {
+    "label": "OpenRouter",
+    "baseUrl": "https://openrouter.ai/api",
+    "model": "openrouter/free",
+    "keys": "https://openrouter.ai/settings/keys",
+    "rates": "https://openrouter.ai/pricing"
+  },
+  "aihubmix": {
+    "label": "AIHubMix",
+    "baseUrl": "https://aihubmix.com",
+    "model": "deepseek-v4.1-flash-1214",
+    "keys": "https://console.aihubmix.com/workspaces/default/keys",
+    "rates": "https://aihubmix.com/model/deepseek-v4.1-flash-1214"
+  }
+}

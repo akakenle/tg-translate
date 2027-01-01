@@ -17,7 +17,7 @@
       ],
       [
         "Check your first draft",
-        "Your model receives text for translation and selected context. Review the notice, consent if you agree and click 保存并测试 (save and test). Reload Telegram Web, open a test chat and enable 翻译这个对话 via the two arrows. Press Enter in the upper box to translate. Review the draft before sending."
+        "Your model receives text for translation and selected context. Review the notice, consent if you agree and click 保存并测试 (save and test). Reload Telegram Web, open a test chat and enable 翻译这个对话 via 译 or the two arrows. Press Enter in the upper box to translate. Review the draft before sending."
       ]
     ]
   },
@@ -39,7 +39,7 @@
       ],
       [
         "Revisa tu primer borrador",
-        "El modelo recibe el texto y el contexto seleccionado. Lee el aviso y, si estás de acuerdo, marca la casilla y pulsa 保存并测试 (guardar y probar). Recarga Telegram Web, abre un chat de prueba y activa 翻译这个对话 con el botón de las dos flechas. Pulsa Enter en el cuadro superior y revisa el borrador antes de enviarlo."
+        "El modelo recibe el texto y el contexto seleccionado. Lee el aviso y, si estás de acuerdo, marca la casilla y pulsa 保存并测试 (guardar y probar). Recarga Telegram Web, abre un chat de prueba y activa 翻译这个对话 con 译 o las dos flechas. Pulsa Enter en el cuadro superior y revisa el borrador antes de enviarlo."
       ]
     ]
   },
@@ -61,7 +61,7 @@
       ],
       [
         "Confira o primeiro rascunho",
-        "O modelo recebe o texto e o contexto selecionado. Leia o aviso e, se concordar, marque a caixa e clique em 保存并测试 (salvar e testar). Recarregue o Telegram Web, abra uma conversa de teste e ative 翻译这个对话 pelo botão com duas setas. Pressione Enter no campo superior e confira o rascunho antes de enviar."
+        "O modelo recebe o texto e o contexto selecionado. Leia o aviso e, se concordar, marque a caixa e clique em 保存并测试 (salvar e testar). Recarregue o Telegram Web, abra uma conversa de teste e ative 翻译这个对话 pelo botão 译 ou pelas duas setas. Pressione Enter no campo superior e confira o rascunho antes de enviar."
       ]
     ]
   },
@@ -83,7 +83,7 @@
       ],
       [
         "Проверьте черновик",
-        "Модель получит текст и выбранный контекст. Прочитайте уведомление и, если согласны, поставьте флажок и нажмите 保存并测试 (сохранить и проверить). Обновите Telegram Web, откройте тестовый чат и включите 翻译这个对话 через кнопку с двумя стрелками. Нажмите Enter в верхнем поле и проверьте перевод перед отправкой."
+        "Модель получит текст и выбранный контекст. Прочитайте уведомление и, если согласны, поставьте флажок и нажмите 保存并测试 (сохранить и проверить). Обновите Telegram Web, откройте тестовый чат и включите 翻译这个对话 через кнопку 译 или две стрелки. Нажмите Enter в верхнем поле и проверьте перевод перед отправкой."
       ]
     ]
   }

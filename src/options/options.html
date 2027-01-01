@@ -35,6 +35,11 @@
 
     <form id="editor" hidden novalidate>
       <h3 id="editor-title"></h3>
+      <fieldset id="starters">
+        <legend data-msg="quickStart"></legend>
+        <div id="starter-choices"></div>
+        <small data-msg="keySteps"></small>
+      </fieldset>
       <label><span data-msg="provider"></span>
         <select id="f-preset"></select>
       </label>
@@ -42,11 +47,15 @@
         <input id="f-url" type="text" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com">
         <small id="f-url-note"></small>
       </label>
-      <label><span data-msg="apiKey"></span>
+      <div class="head">
+        <label for="f-key" data-msg="apiKey"></label>
+        <a id="create-key" target="_blank" rel="noopener noreferrer" hidden></a>
+      </div>
+      <div class="key-entry">
         <input id="f-key" dir="ltr" type="password" autocomplete="off" spellcheck="false">
         <small id="f-key-note"></small>
         <small data-msg="keyHelp"></small>
-      </label>
+      </div>
       <label><span data-msg="model"></span>
         <span class="with-button">
           <input id="f-model" type="text" dir="ltr" list="models" autocomplete="off" spellcheck="false" data-hint="modelId">
@@ -84,6 +93,7 @@
         <b data-msg="consentTitle"></b>
         <p data-msg="consentInfo"></p>
         <a id="privacy" data-msg="privacy" target="_blank" rel="noreferrer"></a>
+        <label id="single-chat" hidden><input type="checkbox" id="f-single"><span data-msg="tryOne"></span></label>
         <label><input type="checkbox" id="f-consent"><span data-msg="consent"></span></label>
       </div>
       <p class="error" id="f-error" role="alert" hidden></p>

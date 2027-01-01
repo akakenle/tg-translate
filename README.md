@@ -8,13 +8,24 @@ Read the translation under each message in Telegram Web K or A. Write in your la
 
 The extension is free and [MIT-licensed](LICENSE). Bring an Anthropic Messages-compatible endpoint or run a model locally with [LM Studio](https://lmstudio.ai/docs/developer/anthropic-compat) or Ollama. Hosted providers may charge for API calls. The [interactive demo](https://tgtranslate.app/) uses sample messages and needs no account or API key.
 
+[Watch a 15-second example](https://tgtranslate.app/assets/draft-en.mp4) · [Try one unsent reply and tell us where you got stuck](https://github.com/akakenle/tg-translate/issues/1)
+
+## Choose a service
+
+| Plan | Create a personal key | Exact model ID |
+| --- | --- | --- |
+| Free, subject to [rate limits](https://openrouter.ai/pricing) | [OpenRouter](https://openrouter.ai/settings/keys) | `openrouter/free` |
+| Pay per token, [check prices](https://aihubmix.com/model/deepseek-v4.1-flash-1214) | [AIHubMix](https://console.aihubmix.com/workspaces/default/keys) | `deepseek-v4.1-flash-1214` |
+
+Version 1.3.1 adds shortcuts for these two choices. On older versions, select the provider and **replace the prefilled model ID** before testing. [See the setup guide and US$1 estimate](https://tgtranslate.app/#providers). OpenRouter can route requests to different free models. Your selected service and its upstream providers may process the submitted text. Only paste keys in the extension.
+
 ## Try it in one chat
 
 1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg?utm_source=github&utm_medium=referral&utm_campaign=readme) on desktop Chrome 144+. Version 1.3 and later offer **24 settings languages**. The menu at the top follows Chrome by default and falls back to English. Choose a language without changing the translation target or your saved connections. If the store still offers an older build, see the [older settings guide](https://tgtranslate.app/#settings) or [GitHub release](https://github.com/akakenle/tg-translate/releases/latest).
 2. **Choose what to share before connecting.** Under **Translate automatically**, uncheck **Private chats** and **Groups**. Both are on by default. Leave channels off. Set **Previous messages** to 0 and turn off **Summarize each chat automatically** to limit context.
 3. Under **Translate into**, choose English. Under **Skip languages I understand**, uncheck any language you want translated. English and Chinese are skipped by default.
 4. In **Connections**, choose a **Provider**. Check the **Base URL**, **API key** and **Model**. For a local example, load a model, start the LM Studio server and select **LM Studio · Local**. If authentication is off, enter `local` in the key field. Review the data notice, consent if you agree and select **Save and test**.
-5. Reload [Web K](https://web.telegram.org/k/) or [Web A](https://web.telegram.org/a/). In a test chat, click the two arrows at the top and enable **翻译这个对话**. Try a reply with an empty Telegram draft. Use **Shift + Enter** for a line break. Only use Telegram’s send shortcut when you’re ready.
+5. Reload [Web K](https://web.telegram.org/k/) or [Web A](https://web.telegram.org/a/). In a test chat, click 译 or the two arrows at the top and enable **翻译这个对话**. Try a reply with an empty Telegram draft. Use **Shift + Enter** for a line break. Only use Telegram’s send shortcut when you’re ready.
 
 **International providers.** The built-in cloud providers are Anthropic, OpenRouter, AIHubMix, DeepSeek, Z.ai, Kimi and MiniMax. Local models and custom connections are also available. Previous regional connections remain at their original addresses as custom entries. Switching to a different provider requires its own credentials.
 
@@ -43,6 +54,15 @@ Use Node.js 24 and npm. Run `npm ci`, `npm run typecheck`, `npm test` and `npm r
 **使用前先选好数据范围。** 默认会把需要翻译的私聊和群消息及上下文发给你选定的模型服务，可能产生费用。如果只想翻译几个对话，在保存接口之前，先取消勾选「私聊」和「群」，然后在需要的对话里点双向箭头按钮单独开启。远程接口和局域网接口需要 HTTPS，只有本机回环地址允许 HTTP。
 
 ![模拟聊天中的双向翻译](store/01-chat.png)
+
+[试一条不发送的回复，反馈卡住的步骤](https://github.com/akakenle/tg-translate/issues/1) · 请勿公开聊天、截图或密钥。
+
+## 选一种翻译服务
+
+- **免费试用**　[创建 OpenRouter 密钥](https://openrouter.ai/settings/keys)，在扩展选择 OpenRouter，模型填写 `openrouter/free`。每次请求会选择可用的免费模型，服务商和翻译质量可能变化，受[请求额度](https://openrouter.ai/pricing)限制。
+- **按量付费**　[创建 AIHubMix 密钥](https://console.aihubmix.com/workspaces/default/keys)，选择 AIHubMix，模型填写 `deepseek-v4.1-flash-1214`。[查看 1 美元翻译量估算](https://tgtranslate.app/zh-hans/#providers)和[实时价格](https://aihubmix.com/model/deepseek-v4.1-flash-1214)。
+
+1.3.1 版新增两个快捷入口。旧版会预填其他模型，可能收费，请先替换并核对模型 ID。密钥只粘贴到扩展设置页。第一次添加接口时可勾选「先试一个对话」，保存时会关闭全局自动翻译、前文和摘要，已有对话的单独开关及背景仍需自行检查。
 
 ## 安装
 
