@@ -15,3 +15,5 @@ release/
 .DS_Store
 .wrangler/
 website/.indexnow
+website/.google-site-verification
+/.seo/

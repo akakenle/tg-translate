@@ -5,13 +5,18 @@ import {join} from 'node:path';
 const root = fileURLToPath(new URL('./', import.meta.url));
 const out = join(root, 'dist');
 const site = 'https://tgtranslate.app';
+const verificationFile = join(root,'.google-site-verification');
+const verification = existsSync(verificationFile) ? readFileSync(verificationFile,'utf8').trim() : '';
+if(existsSync(verificationFile) && !/^[\w-]{20,100}$/.test(verification)) throw Error('Invalid Google site verification');
 const github = 'https://github.com/akakenle/tg-translate';
 const version = JSON.parse(readFileSync(join(root, '../package.json'))).version;
 const store = 'https://chromewebstore.google.com/detail/hgcijmahkmnohdcfaobkdkfacilbjgcg';
 const html = t => t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const load = file => {
   const rows = readFileSync(join(root,'locales',file),'utf8').trim().split(/\r?\n/).map(s=>s.split('|').map(x=>x.trim()));
-  const sizes = [5,1,8,9,7,7,9,7];
+  const faqSize = rows[6]?.length;
+  if(!faqSize || faqSize<3 || faqSize%2!==1) throw Error(file+' needs a heading and complete FAQ pairs');
+  const sizes = [5,1,8,9,7,7,faqSize,7];
   if(rows.length!==sizes.length || rows.some((r,i)=> r.length!==sizes[i] || r.some(x=>!x))) throw Error(file+' '+rows.map(r=>r.length));
   const [tag,native] = rows[0];
   if(Intl.getCanonicalLocales(tag)[0]!==tag) throw Error(tag);
@@ -91,6 +96,7 @@ function page(l){
 <html lang="${tag}" dir="${rtl?'rtl':'ltr'}">
 <head>
 <meta charset="utf-8">
+${path==='/' && verification ? `<meta name="google-site-verification" content="${verification}">` : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${snippet}">
@@ -108,8 +114,8 @@ ${links}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:image:alt" content="${title}">
-<link rel="icon" type="image/png" href="/assets/logo.png?v=${version}">
-<link rel="apple-touch-icon" href="/assets/logo.png?v=${version}">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="preload" href="/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">${json(schema)}</script>
@@ -162,7 +168,7 @@ ${shots.map((file,i)=>`<article><h3><button type="button" data-slide="${file}" d
 ${setupHelp(tag)}
 </div></section>
 <section class="section wrap questions" id="faq"><h2>${faqTitle}</h2>
-<div>${[0,1,2,3].map(i=>`<details><summary>${faqs[i*2]}${icon('plus')}</summary><p>${faqs[i*2+1]}</p></details>`).join('')}</div></section>
+<div>${faqs.filter((_,i)=>i%2===0).map((question,i)=>`<details><summary>${question}${icon('plus')}</summary><p>${faqs[i*2+1]}</p></details>`).join('')}</div></section>
 </main>
 <footer class="wrap"><div>${logo}<p>${independent}</p></div>
 <div class="legal"><a href="${github}/blob/main/PRIVACY.md${tag.startsWith('zh')?'':'#english'}">${privacy}</a><a href="${github}/issues">${support}</a><a href="${github}">GitHub ↗</a></div>

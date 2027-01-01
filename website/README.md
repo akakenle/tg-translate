@@ -37,3 +37,16 @@ LIVE=1 node website/check.mjs
 主域名使用 tgtranslate-site。www 单独使用 tgtranslate-www，保留请求路径并永久跳转到主域名。两个部署都关闭了 workers.dev 和预览地址。
 
 如果使用 IndexNow，构建前在 `website/.indexnow` 放置本站的 32 位十六进制验证字符串。此文件不提交到 Git，构建时会按协议在站点根目录生成对应的验证文件。更换部署环境时请保留验证字符串，或生成新的字符串后重新验证。部署不会自动提交网址。
+
+## 搜索监测与验证
+
+正式站的 Search Console 资源是 [https://tgtranslate.app/](https://search.google.com/search-console?resource_id=https%3A%2F%2Ftgtranslate.app%2F)。首页用 HTML 标签验证。发布前保留本工作区的 `website/.google-site-verification`，内容为 Google 提供的 meta 标签中的 content 值。与 `.indexnow` 一样，它不随仓库分发。换环境发布时要先恢复两份验证文件，避免丢失所有权。无需重新验证、重复提交 sitemap 或逐日请求收录。
+
+每日巡检从根目录执行，按以下顺序读取数据。
+
+1. 运行 `npm run site:build` 和 `SEO_ONLY=1 node website/check.mjs`。以禁用脚本的方式请求线上页面，同时检查线上 robots、站点地图和永久跳转。发布前另跑 `npm run site:test`，发布后运行 `LIVE=1 node website/check.mjs` 做完整交互回归。
+2. 运行 `node website/search-console.mjs`。如果显示 `credentials_missing`，在配有本机浏览器的工作区**继续执行** `node .seo/google.mjs`，通过已授权的万能浏览器读取站点地图及效果报告。浏览器脚本与报告只保存在本机，具体操作见 `.seo/README.md`。处理中的报表留空，不能填成 0。
+3. 运行 `node website/traffic.mjs`，读取 Cloudflare 昨日 UTC 统计。需要现有 Wrangler 登录或环境变量 CLOUDFLARE_API_TOKEN，且能读取该站点及其分析数据。请求数可能包含机器人、巡检和重复请求，不能用来估计自然搜索点击。
+4. 每天将结果与已发布的变更、待复查日期写入 `.seo/YYYY-MM-DD.md`。比较最近有数据的 7 天和 28 天与各自前一期。CTR 使用总点击除以总展示，排名按展示次数加权。缺日时不计算完整周期增减。搜索报告和密钥均不得放入 public、dist 或 Git。
+
+可选的只读 API 方式支持 GSC_ACCESS_TOKEN 或 GSC_CREDENTIALS_FILE，后者指向仓库外已有读取权限的服务账号 JSON。仅请求 webmasters.readonly。先查域资源，权限不足或资源不存在时查 HTTPS 前缀资源。使用 `node --test website/search-console.test.mjs` 检查时区、缺失日期和加权统计。
