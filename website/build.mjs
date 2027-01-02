@@ -59,8 +59,11 @@ const demos = {
 };
 const shots=['01-chat','02-reply','03-panel'];
 const guides=JSON.parse(readFileSync(join(root,'guides.json'),'utf8'));
+const modelHints=JSON.parse(readFileSync(join(root,'model-hints.json'),'utf8'));
 function providerGuide(tag, copy) {
  const quote=budget(tag);
+ const hint=modelHints[tag.toLowerCase()];
+ if(hint?.split('{model}').length!==2) throw Error('Missing model hint for '+tag);
  const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${html(label)} ${icon('arrow',16)}</a>`;
  function card(p,free){
   return `<article>
@@ -70,7 +73,8 @@ function providerGuide(tag, copy) {
     <dl>
      <div><dt>${html(copy.address)}</dt><dd><code dir="ltr">${p.baseUrl}</code></dd></div>
      <div><dt>${html(copy.model)}</dt><dd><code dir="ltr">${p.model}</code>
-       <button type="button" data-copy="${html(quote.copied)}" hidden>${html(quote.copy)}</button></dd></div>
+       <button type="button" data-copy="${html(quote.copied)}" aria-describedby="hint-${p.label}" hidden>${html(quote.copy)}</button></dd>
+       <dd class="model-hint" id="hint-${p.label}">${html(hint).replace('{model}',`<bdi dir="ltr">${html(p.model)}</bdi>`)}</dd></div>
     </dl>
     <div class="provider-links">${link(p.keys,copy.getKey)}${link(p.rates,copy.seeRates)}</div>
    </article>`;
@@ -186,7 +190,8 @@ ${bubble(3,line2,'10:25')}
 <button id="reset" aria-label="${reset}" title="${reset}" hidden>${icon('replay',19)}</button><i>${icon('send',18)}</i></div>
 </div></div></div>
 <img class="plane" src="/plane.svg" alt="" width="120" height="108">
-<div class="hint"><button id="try" data-again="${reset}" data-try="${tryIt}"><span>${tryIt}</span>${icon('enter',16)}</button></div>
+<div class="hint"><button id="try" data-again="${reset}" data-try="${tryIt}"><span>${tryIt}</span>${icon('enter',16)}</button>
+<a href="#providers">${html(copy.quickStart)}${icon('down',16)}</a></div>
 </div>
 </div></section>
 <div class="partners"><div class="wrap vendors"><span>${works}</span><div dir="ltr"><strong>Anthropic</strong><b>DeepSeek</b><strong>OpenRouter</strong><b>Ollama</b><strong>LM Studio</strong></div></div></div>

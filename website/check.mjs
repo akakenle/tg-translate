@@ -91,11 +91,13 @@ try {
   }
   assert.doesNotMatch(await response.text(),/chrome:\/\/extensions|releases\/download|\.zip\b|\bdownloadUrl\b/i);
   assert.equal(result.alternates[result.lang],url);
-  assert.equal(await p.locator('.hero a[href="#providers"]').count(),1);
+  assert.equal(await p.locator('.hero .meta a[href="#providers"]').count(),1);
   const cards=p.locator('#providers article');
   for(const [index,provider] of Object.values(starters).entries()){
    const card=cards.nth(index);
    assert.deepEqual(await card.locator('code').allTextContents(),[provider.baseUrl,provider.model]);
+   assert.equal(await card.locator('.model-hint bdi').textContent(),provider.model);
+   assert.match(await card.locator('.model-hint').innerText(),/1\.3\.0/);
    assert.deepEqual(await card.locator('a').evaluateAll(as=>as.map(a=>a.href)),[provider.keys,provider.rates]);
   }
   assert.equal(await p.locator('#providers input').count(),0);
@@ -144,9 +146,18 @@ try {
   await p.keyboard.press('Escape');
   assert(!await p.locator('.menu').isVisible());
   await p.locator('#source').selectOption({index:1});
+  const next=p.locator('.hint a[href="#providers"]');
+  assert(!await next.isVisible(),url);
   await p.locator('#play').click();
   await p.locator('.ready #reset').waitFor({timeout:2000});
+  assert(await next.isVisible(),url);
+  assert(await next.evaluate(a=>a.getBoundingClientRect().bottom<=a.closest('.intro').getBoundingClientRect().bottom+1),url);
+  if(result.lang==='en'){
+   await next.click();
+   assert.equal(new URL(p.url()).hash,'#providers');
+  }
   await p.locator('#reset').click();
+  assert(!await next.isVisible(),url);
   await p.locator('[data-slide="03-panel"]').click();
   await p.locator('#preview').click();
   await p.waitForFunction(()=>document.querySelector('dialog img').naturalWidth===1280,null,{timeout:10000});
